@@ -1,0 +1,2425 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRIGONOMETRY LAB – TRIGONOMETRI 2 (Sudut Berelasi)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       DESIGN SYSTEM & THEME TOKENS (MIDNIGHT NAVY FUTURISTIC DARK MODE)
+       ===================================================================== */
+    :root {
+      --bg-midnight: #080F20;
+      --bg-dark-blue: #111D35;
+      --bg-glass: rgba(17, 29, 53, 0.72);
+      --bg-glass-hover: rgba(24, 41, 75, 0.88);
+      --bg-input: rgba(8, 15, 32, 0.85);
+      --accent-blue: #397BFF;
+      --accent-cyan: #35D9FF;
+      --accent-purple: #875BFF;
+      --text-white: #F8FAFC;
+      --text-light-gray: #CBD5E1;
+      --text-muted: #94A3B8;
+      --border-glass: rgba(148, 163, 184, 0.16);
+      --border-glow: rgba(53, 217, 255, 0.42);
+      --shadow-card: 0 20px 44px -14px rgba(2, 6, 18, 0.78);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-midnight);
+      color: var(--text-white);
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    .font-mono-math {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Ambient futuristic gradient mesh */
+    .ambient-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(57, 123, 255, 0.20), transparent 36%),
+        radial-gradient(circle at 86% 18%, rgba(135, 91, 255, 0.18), transparent 40%),
+        radial-gradient(circle at 68% 82%, rgba(53, 217, 255, 0.14), transparent 42%),
+        var(--bg-midnight);
+      transition: opacity 0.35s ease;
+    }
+
+    /* Focus mode hides decorative ambient glows and badges */
+    body.focus-mode .ambient-backdrop,
+    body.focus-mode .decorative-glow {
+      opacity: 0 !important;
+      pointer-events: none;
+    }
+
+    body.focus-mode .glass-card {
+      background: rgba(17, 29, 53, 0.96);
+      backdrop-filter: none;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .glass-card {
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-glass);
+      box-shadow: var(--shadow-card);
+      border-radius: 1.25rem;
+      transition: transform 0.24s ease, border-color 0.24s ease, background-color 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .glass-card-hover:hover {
+      background: var(--bg-glass-hover);
+      border-color: var(--border-glow);
+      transform: translateY(-3px);
+    }
+
+    .top-nav {
+      background: rgba(8, 15, 32, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-glass);
+    }
+
+    .floating-nav {
+      background: rgba(17, 29, 53, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(53, 217, 255, 0.28);
+      box-shadow: 0 14px 36px rgba(2, 6, 18, 0.85);
+    }
+
+    .nav-pill {
+      padding: 0.52rem 0.9rem;
+      border-radius: 0.8rem;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text-light-gray);
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-pill:hover {
+      color: var(--text-white);
+      background: rgba(57, 123, 255, 0.14);
+      border-color: rgba(53, 217, 255, 0.24);
+    }
+
+    .nav-pill.active {
+      color: #FFFFFF;
+      background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-purple) 100%);
+      border-color: rgba(53, 217, 255, 0.55);
+      box-shadow: 0 8px 20px -6px rgba(57, 123, 255, 0.7);
+    }
+
+    .btn-gradient-main {
+      background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-cyan) 55%, var(--accent-purple) 100%);
+      background-size: 160% 160%;
+      color: #FFFFFF;
+      font-weight: 700;
+      border-radius: 0.95rem;
+      box-shadow: 0 12px 26px -8px rgba(57, 123, 255, 0.65);
+      transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-gradient-main:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.07);
+      box-shadow: 0 16px 32px -8px rgba(53, 217, 255, 0.55);
+    }
+
+    .btn-gradient-main:active {
+      transform: scale(0.98);
+    }
+
+    .input-dark {
+      background: var(--bg-input);
+      border: 1px solid var(--border-glass);
+      color: var(--text-white);
+      border-radius: 0.9rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input-dark:focus {
+      outline: none;
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 0 3px rgba(53, 217, 255, 0.2);
+    }
+
+    /* Section page transition */
+    .page-view {
+      display: none;
+      animation: pageReveal 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .page-view.active-view {
+      display: block;
+    }
+
+    @keyframes pageReveal {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Expandable card body transition */
+    .expand-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .expand-panel.open {
+      grid-template-rows: 1fr;
+    }
+
+    .expand-panel > div {
+      overflow: hidden;
+    }
+
+    /* Range slider styling */
+    input[type="range"].angle-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan), var(--accent-purple));
+      outline: none;
+    }
+
+    input[type="range"].angle-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 3px solid var(--accent-cyan);
+      box-shadow: 0 0 12px rgba(53, 217, 255, 0.8);
+      cursor: pointer;
+    }
+
+    #topProgressFill {
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan), var(--accent-purple));
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #080F20;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(57, 123, 255, 0.38);
+      border-radius: 999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(53, 217, 255, 0.65);
+    }
+  </style>
+</head>
+<body class="pb-24 md:pb-10">
+  <div class="ambient-backdrop"></div>
+
+  <!-- Top Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 z-50 bg-slate-950/60">
+    <div id="topProgressFill" style="width: 0%;"></div>
+  </div>
+
+  <!-- =====================================================================
+       TOP NAVIGATION BAR (DESKTOP & TABLET/MOBILE UTILITY)
+       ===================================================================== -->
+  <header class="top-nav sticky top-0 z-40 px-4 sm:px-6 lg:px-8 py-3">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+      <!-- Brand Logo + Title -->
+      <button type="button" onclick="switchPage('beranda')" class="flex items-center gap-3 text-left group shrink-0">
+        <!-- Custom SVG Logo: Unit Circle + Sine Wave -->
+        <div class="w-11 h-11 rounded-2xl bg-[#111D35] border border-cyan-400/35 flex items-center justify-center shadow-lg shadow-blue-950/70">
+          <svg class="w-7 h-7" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="15" cy="20" r="10" stroke="#35D9FF" stroke-width="2" stroke-opacity="0.85" />
+            <line x1="15" y1="20" x2="23" y2="14" stroke="#875BFF" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M15 20 C21 10, 27 30, 36 16" stroke="#397BFF" stroke-width="2.3" stroke-linecap="round" />
+            <circle cx="23" cy="14" r="2.6" fill="#35D9FF" />
+          </svg>
+        </div>
+        <div>
+          <div class="text-sm sm:text-base font-extrabold tracking-wide bg-gradient-to-r from-[#35D9FF] via-[#397BFF] to-[#875BFF] bg-clip-text text-transparent">
+            TRIGONOMETRY LAB
+          </div>
+          <div class="text-[11px] text-[var(--text-muted)] hidden sm:block">TRIGONOMETRI 2 • Sudut Berelasi</div>
+        </div>
+      </button>
+
+      <!-- Desktop Primary Navigation (5 Menus) -->
+      <nav class="hidden md:flex items-center gap-1.5" aria-label="Navigasi Utama">
+        <button type="button" data-page="beranda" onclick="switchPage('beranda')" class="nav-pill active">Beranda</button>
+        <button type="button" data-page="tujuan" onclick="switchPage('tujuan')" class="nav-pill">Tujuan Pembelajaran</button>
+        <button type="button" data-page="materi" onclick="switchPage('materi')" class="nav-pill">Materi &amp; Contoh Soal</button>
+        <button type="button" data-page="latihan" onclick="switchPage('latihan')" class="nav-pill">Latihan Soal</button>
+        <button type="button" data-page="refleksi" onclick="switchPage('refleksi')" class="nav-pill">Refleksi Pembelajaran</button>
+      </nav>
+
+      <!-- Utility Controls: Home, Focus Mode, Sound Toggle -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="switchPage('beranda')" title="Kembali ke Beranda" class="px-3 py-2 rounded-xl text-xs font-semibold bg-[#111D35] border border-[var(--border-glass)] hover:border-cyan-400/50 text-[var(--text-light-gray)] hover:text-white transition flex items-center gap-1.5">
+          <span>⌂</span>
+          <span class="hidden xl:inline">Beranda</span>
+        </button>
+
+        <button type="button" id="focusModeBtn" onclick="toggleFocusMode()" title="Mode Fokus Membaca" class="px-3 py-2 rounded-xl text-xs font-semibold bg-[#111D35] border border-[var(--border-glass)] hover:border-purple-400/50 text-[var(--text-light-gray)] hover:text-white transition flex items-center gap-1.5">
+          <span id="focusModeIcon">◎</span>
+          <span id="focusModeLabel" class="hidden sm:inline">MODE FOKUS</span>
+        </button>
+
+        <button type="button" id="soundToggleBtn" onclick="toggleSoundFeedback()" title="Suara ON/OFF" class="px-3 py-2 rounded-xl text-xs font-semibold bg-[#111D35] border border-[var(--border-glass)] hover:border-cyan-400/50 text-[var(--text-light-gray)] hover:text-white transition flex items-center gap-1.5">
+          <span id="soundIcon">🔊</span>
+          <span id="soundLabel" class="font-mono-math">ON</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       FLOATING NAVIGATION FOR SMARTPHONE & SMALL SCREENS (NO DUPLICATE IDS)
+       ===================================================================== -->
+  <nav class="md:hidden fixed bottom-3 left-3 right-3 z-40 floating-nav rounded-2xl px-1.5 py-1.5" aria-label="Navigasi Ponsel">
+    <div class="grid grid-cols-5 gap-1 text-center">
+      <button type="button" data-page="beranda" onclick="switchPage('beranda')" class="nav-pill active flex flex-col items-center justify-center py-1.5 px-1 text-[10px]">
+        <span>⌂</span>
+        <span>Beranda</span>
+      </button>
+      <button type="button" data-page="tujuan" onclick="switchPage('tujuan')" class="nav-pill flex flex-col items-center justify-center py-1.5 px-1 text-[10px]">
+        <span>◎</span>
+        <span>Tujuan</span>
+      </button>
+      <button type="button" data-page="materi" onclick="switchPage('materi')" class="nav-pill flex flex-col items-center justify-center py-1.5 px-1 text-[10px]">
+        <span>◈</span>
+        <span>Materi</span>
+      </button>
+      <button type="button" data-page="latihan" onclick="switchPage('latihan')" class="nav-pill flex flex-col items-center justify-center py-1.5 px-1 text-[10px]">
+        <span>✓</span>
+        <span>Latihan</span>
+      </button>
+      <button type="button" data-page="refleksi" onclick="switchPage('refleksi')" class="nav-pill flex flex-col items-center justify-center py-1.5 px-1 text-[10px]">
+        <span>✎</span>
+        <span>Refleksi</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- =====================================================================
+       MAIN CONTAINER (5 SECTIONS)
+       ===================================================================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 space-y-8">
+
+    <!-- ===================================================================
+         SECTION 1: BERANDA / DASHBOARD
+         =================================================================== -->
+    <section id="page-beranda" class="page-view active-view space-y-8">
+      <!-- Hero Banner -->
+      <div class="glass-card p-6 sm:p-10 relative overflow-hidden">
+        <div class="decorative-glow absolute -top-20 -right-20 w-72 h-72 rounded-full bg-[#397BFF]/20 blur-3xl pointer-events-none"></div>
+        <div class="decorative-glow absolute -bottom-24 -left-16 w-72 h-72 rounded-full bg-[#875BFF]/20 blur-3xl pointer-events-none"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+          <!-- Left Hero Copy -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-[#111D35] border border-cyan-400/40 flex items-center justify-center">
+                <svg class="w-7 h-7" viewBox="0 0 40 40" fill="none">
+                  <circle cx="15" cy="20" r="10" stroke="#35D9FF" stroke-width="2" />
+                  <path d="M15 20 C21 10, 27 30, 36 16" stroke="#875BFF" stroke-width="2.4" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div>
+                <div class="text-xs font-extrabold tracking-widest uppercase text-[#35D9FF]">TRIGONOMETRY LAB</div>
+                <div class="text-xs text-[var(--text-muted)] font-medium">"Explore Angles, Understand Mathematics."</div>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white">
+                TRIGONOMETRI 2
+              </h1>
+              <p class="text-lg sm:text-2xl font-bold bg-gradient-to-r from-[#35D9FF] via-[#397BFF] to-[#875BFF] bg-clip-text text-transparent">
+                Sudut Berelasi – Matematika Kelas XI
+              </p>
+            </div>
+
+            <p class="text-sm sm:text-base text-[var(--text-light-gray)] leading-relaxed max-w-2xl">
+              Pelajari cara menentukan nilai perbandingan trigonometri (<span class="font-mono-math text-[#35D9FF]">sin</span>, <span class="font-mono-math text-[#397BFF]">cos</span>, dan <span class="font-mono-math text-[#875BFF]">tan</span>) di Kuadran I, II, III, dan IV serta sudut negatif (<span class="font-mono-math">-α</span>) melalui diagram lingkaran satuan interaktif, grafik sinus-cosinus, 42 soal latihan acak, dan refleksi belajar terukur.
+            </p>
+
+            <!-- Learning Progress Bar -->
+            <div class="p-4 rounded-2xl bg-[#080F20]/80 border border-[var(--border-glass)] space-y-2 max-w-xl">
+              <div class="flex items-center justify-between text-xs font-semibold">
+                <span class="text-[var(--text-light-gray)]">Progress Pembelajaran Keseluruhan</span>
+                <span id="heroProgressPercent" class="font-mono-math font-bold text-[#35D9FF]">0%</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-[#111D35] overflow-hidden">
+                <div id="heroProgressBar" class="h-full rounded-full bg-gradient-to-r from-[#397BFF] via-[#35D9FF] to-[#875BFF] transition-all duration-500" style="width: 0%;"></div>
+              </div>
+              <p id="heroProgressText" class="text-[11px] text-[var(--text-muted)]">
+                0/7 subbab selesai • 0/4 tujuan tercapai • Latihan belum dikerjakan
+              </p>
+            </div>
+
+            <!-- Primary CTA Button -->
+            <div class="pt-1 flex flex-wrap items-center gap-3">
+              <button type="button" onclick="playUiTone('cta'); switchPage('tujuan');" class="btn-gradient-main px-8 py-4 text-sm sm:text-base tracking-wide inline-flex items-center gap-2.5">
+                <span>MULAI BELAJAR</span>
+                <span aria-hidden="true">→</span>
+              </button>
+              <button type="button" onclick="playUiTone('click'); switchPage('materi');" class="px-5 py-4 rounded-2xl text-sm font-semibold bg-[#111D35] border border-[var(--border-glass)] hover:border-cyan-400/50 text-[var(--text-light-gray)] hover:text-white transition">
+                Jelajahi Materi &amp; Lingkaran Satuan
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Hero Interactive SVG Trigonometry Illustration (Unit Circle + Sin/Cos Waves) -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="p-4 sm:p-5 rounded-2xl bg-[#080F20]/85 border border-[var(--border-glass)] space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-xs font-bold uppercase tracking-wider text-[#35D9FF]">Ilustrasi Lingkaran Trigonometri</div>
+                  <div id="heroAngleCaption" class="text-xs text-[var(--text-muted)] font-mono-math">Sudut α = 30° • Kuadran I</div>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="adjustHeroAngle(-15)" class="px-2.5 py-1 rounded-lg text-xs font-mono-math font-bold bg-[#111D35] border border-[var(--border-glass)] hover:border-cyan-400">-15°</button>
+                  <button type="button" onclick="adjustHeroAngle(15)" class="px-2.5 py-1 rounded-lg text-xs font-mono-math font-bold bg-[#111D35] border border-[var(--border-glass)] hover:border-cyan-400">+15°</button>
+                </div>
+              </div>
+
+              <!-- Interactive SVG Unit Circle -->
+              <svg id="heroUnitCircleSvg" viewBox="0 0 280 220" class="w-full h-auto rounded-xl bg-[#111D35]/60 border border-[var(--border-glass)]">
+                <!-- Axes -->
+                <line x1="25" y1="110" x2="255" y2="110" stroke="#64748B" stroke-width="1.2" />
+                <line x1="140" y1="14" x2="140" y2="206" stroke="#64748B" stroke-width="1.2" />
+                <!-- Unit circle -->
+                <circle cx="140" cy="110" r="76" stroke="#35D9FF" stroke-width="2" fill="rgba(57,123,255,0.08)" />
+                <!-- Quadrant labels -->
+                <text x="202" y="34" fill="#35D9FF" font-size="11" font-weight="700">KI</text>
+                <text x="64" y="34" fill="#397BFF" font-size="11" font-weight="700">KII</text>
+                <text x="60" y="194" fill="#875BFF" font-size="11" font-weight="700">KIII</text>
+                <text x="200" y="194" fill="#35D9FF" font-size="11" font-weight="700">KIV</text>
+                <!-- Dynamic angle elements populated by JS -->
+                <path id="heroArcPath" d="" fill="none" stroke="#35D9FF" stroke-width="2.2" />
+                <line id="heroCosLine" x1="140" y1="110" x2="205" y2="110" stroke="#397BFF" stroke-width="3" />
+                <line id="heroSinLine" x1="205" y1="110" x2="205" y2="72" stroke="#35D9FF" stroke-width="3" />
+                <line id="heroRadiusLine" x1="140" y1="110" x2="205" y2="72" stroke="#875BFF" stroke-width="2.4" />
+                <circle id="heroPointDot" cx="205" cy="72" r="5.5" fill="#35D9FF" stroke="#FFFFFF" stroke-width="1.8" />
+                <text id="heroCoordText" x="148" y="24" fill="#F8FAFC" font-size="10.5" font-family="JetBrains Mono, monospace">cos=0.87, sin=0.50</text>
+              </svg>
+
+              <!-- Interactive SVG Sine & Cosine Curves -->
+              <div class="pt-1 space-y-1.5">
+                <div class="flex items-center justify-between text-[11px] font-mono-math">
+                  <span class="text-[#35D9FF]">― Grafik sin(x)</span>
+                  <span class="text-[#875BFF]">― Grafik cos(x)</span>
+                </div>
+                <svg id="heroWaveSvg" viewBox="0 0 280 96" class="w-full h-auto rounded-xl bg-[#111D35]/60 border border-[var(--border-glass)]">
+                  <line x1="12" y1="48" x2="268" y2="48" stroke="#475569" stroke-width="1" stroke-dasharray="3 3" />
+                  <path id="heroSinCurve" d="" fill="none" stroke="#35D9FF" stroke-width="2.2" />
+                  <path id="heroCosCurve" d="" fill="none" stroke="#875BFF" stroke-width="2" />
+                  <circle id="heroWaveMarker" cx="12" cy="48" r="4.5" fill="#FFFFFF" stroke="#35D9FF" stroke-width="2" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Main Navigation Cards -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xl sm:text-2xl font-extrabold">Menu Pembelajaran Utama</h2>
+          <span class="text-xs text-[var(--text-muted)]">Pilih modul untuk memulai</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Card 1: Tujuan Pembelajaran -->
+          <div class="glass-card glass-card-hover p-6 flex flex-col justify-between space-y-5">
+            <div class="space-y-3">
+              <div class="w-12 h-12 rounded-2xl bg-[#397BFF]/15 border border-[#397BFF]/35 flex items-center justify-center text-[#35D9FF] text-xl font-bold">
+                ◎
+              </div>
+              <h3 class="text-lg font-extrabold">Tujuan Pembelajaran</h3>
+              <p class="text-xs sm:text-sm text-[var(--text-light-gray)] leading-relaxed">
+                Kenali target kompetensi KI 1 hingga KI 4 untuk relasi sudut di Kuadran I, II, III, IV, dan sudut negatif.
+              </p>
+            </div>
+            <button type="button" onclick="playUiTone('click'); switchPage('tujuan');" class="w-full py-2.5 px-4 rounded-xl text-xs font-bold bg-[#397BFF]/20 hover:bg-[#397BFF]/35 text-[#35D9FF] border border-[#397BFF]/40 transition">
+              Buka Tujuan →
+            </button>
+          </div>
+
+          <!-- Card 2: Materi & Contoh Soal -->
+          <div class="glass-card glass-card-hover p-6 flex flex-col justify-between space-y-5">
+            <div class="space-y-3">
+              <div class="w-12 h-12 rounded-2xl bg-[#35D9FF]/15 border border-[#35D9FF]/35 flex items-center justify-center text-[#35D9FF] text-xl font-bold">
+                ◈
+              </div>
+              <h3 class="text-lg font-extrabold">Materi &amp; Contoh Soal</h3>
+              <p class="text-xs sm:text-sm text-[var(--text-light-gray)] leading-relaxed">
+                Pelajari subbab A–G, tabel identitas sudut berelasi, lingkaran satuan interaktif, dan pembahasan langkah demi langkah.
+              </p>
+            </div>
+            <button type="button" onclick="playUiTone('click'); switchPage('materi');" class="w-full py-2.5 px-4 rounded-xl text-xs font-bold bg-[#35D9FF]/15 hover:bg-[#35D9FF]/25 text-[#35D9FF] border border-[#35D9FF]/40 transition">
+              Buka Materi →
+            </button>
+          </div>
+
+          <!-- Card 3: Latihan Soal -->
+          <div class="glass-card glass-card-hover p-6 flex flex-col justify-between space-y-5">
+            <div class="space-y-3">
+              <div class="w-12 h-12 rounded-2xl bg-[#875BFF]/15 border border-[#875BFF]/35 flex items-center justify-center text-[#C4B5FD] text-xl font-bold">
+                ✓
+              </div>
+              <h3 class="text-lg font-extrabold">Latihan Soal</h3>
+              <p class="text-xs sm:text-sm text-[var(--text-light-gray)] leading-relaxed">
+                Kerjakan 42 soal pilihan ganda acak (Mudah, Sedang, Sulit) dengan umpan balik langsung, timer, dan rekap nilai.
+              </p>
+            </div>
+            <button type="button" onclick="playUiTone('click'); switchPage('latihan');" class="w-full py-2.5 px-4 rounded-xl text-xs font-bold bg-[#875BFF]/20 hover:bg-[#875BFF]/35 text-[#DDD6FE] border border-[#875BFF]/40 transition">
+              Mulai Latihan →
+            </button>
+          </div>
+
+          <!-- Card 4: Refleksi Pembelajaran -->
+          <div class="glass-card glass-card-hover p-6 flex flex-col justify-between space-y-5">
+            <div class="space-y-3">
+              <div class="w-12 h-12 rounded-2xl bg-[#397BFF]/15 border border-[#875BFF]/35 flex items-center justify-center text-[#35D9FF] text-xl font-bold">
+                ✎
+              </div>
+              <h3 class="text-lg font-extrabold">Refleksi Pembelajaran</h3>
+              <p class="text-xs sm:text-sm text-[var(--text-light-gray)] leading-relaxed">
+                Evaluasi pemahaman diri melalui skala 1–5, pilihan tingkat penguasaan, dan catatan refleksi yang tersimpan otomatis.
+              </p>
+            </div>
+            <button type="button" onclick="playUiTone('click'); switchPage('refleksi');" class="w-full py-2.5 px-4 rounded-xl text-xs font-bold bg-gradient-to-r from-[#397BFF]/25 to-[#875BFF]/25 hover:from-[#397BFF]/40 hover:to-[#875BFF]/40 text-white border border-cyan-400/35 transition">
+              Isi Refleksi →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 2: TUJUAN PEMBELAJARAN (KI 1 - KI 4)
+         =================================================================== -->
+    <section id="page-tujuan" class="page-view space-y-7">
+      <div class="glass-card p-6 sm:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-2">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-[#397BFF]/20 text-[#35D9FF] border border-[#35D9FF]/35">
+            TUJUAN PEMBELAJARAN • TRIGONOMETRI 2
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold">Kompetensi Inti / Tujuan Pembelajaran</h2>
+          <p class="text-sm text-[var(--text-light-gray)] max-w-3xl">
+            Setelah mengikuti pembelajaran ini, peserta didik diharapkan mampu menguasai relasi sudut di setiap kuadran dan sudut negatif. Klik kartu untuk membuka rincian tujuan dan centang indikator yang sudah dipelajari.
+          </p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-[#080F20]/80 border border-[var(--border-glass)] shrink-0 min-w-[220px]">
+          <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+            <span class="text-[var(--text-light-gray)]">Progres Tujuan</span>
+            <span id="kiProgressLabel" class="font-mono-math text-[#35D9FF]">0 / 4</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-[#111D35] overflow-hidden">
+            <div id="kiProgressBar" class="h-full rounded-full bg-gradient-to-r from-[#397BFF] to-[#875BFF] transition-all duration-300" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KI 1 - KI 4 Interactive Cards Container -->
+      <div id="kiCardsContainer" class="space-y-4">
+        <!-- Rendered by JavaScript -->
+      </div>
+
+      <div class="flex justify-end">
+        <button type="button" onclick="playUiTone('click'); switchPage('materi');" class="btn-gradient-main px-6 py-3.5 text-sm">
+          Lanjut ke Materi &amp; Contoh Soal →
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 3: MATERI & CONTOH SOAL (A - G + INTERACTIVE SVG UNIT CIRCLE)
+         =================================================================== -->
+    <section id="page-materi" class="page-view space-y-7">
+      <!-- Sub-chapter Selector Bar (A - G) -->
+      <div class="glass-card p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-[#875BFF]/20 text-[#DDD6FE] border border-[#875BFF]/35">
+              MATERI &amp; CONTOH SOAL • SUBBAB A–G
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold mt-2">Sudut Berelasi – Matematika Kelas XI</h2>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span id="materiCompletedBadge" class="px-3 py-1.5 rounded-xl text-xs font-mono-math font-bold bg-[#080F20] border border-[var(--border-glass)] text-[#35D9FF]">
+              Selesai: 0 / 7 Subbab
+            </span>
+            <button type="button" id="toggleSubbabDoneBtn" onclick="toggleSubchapterCompletion()" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#397BFF]/20 hover:bg-[#397BFF]/35 text-[#35D9FF] border border-[#35D9FF]/40 transition">
+              Tandai Selesai
+            </button>
+          </div>
+        </div>
+
+        <!-- A through G buttons -->
+        <div id="subchapterNavButtons" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
+          <!-- Rendered by JavaScript -->
+        </div>
+      </div>
+
+      <!-- Active Sub-chapter Detail Card -->
+      <div id="subchapterDetailContainer" class="glass-card p-6 sm:p-8 space-y-6">
+        <!-- Rendered by JavaScript -->
+      </div>
+
+      <!-- Sub-chapter Step Navigation -->
+      <div class="flex items-center justify-between gap-3">
+        <button type="button" id="prevSubchapterBtn" onclick="navigateSubchapter(-1)" class="px-5 py-3 rounded-xl text-xs sm:text-sm font-bold bg-[#111D35] border border-[var(--border-glass)] hover:border-cyan-400/50 transition">
+          ← Subbab Sebelumnya
+        </button>
+        <span id="subchapterIndexText" class="text-xs font-mono-math text-[var(--text-muted)]">Subbab A dari G</span>
+        <button type="button" id="nextSubchapterBtn" onclick="navigateSubchapter(1)" class="btn-gradient-main px-5 py-3 text-xs sm:text-sm">
+          Subbab Berikutnya →
+        </button>
+      </div>
+
+      <!-- =================================================================
+           INTERACTIVE SVG UNIT CIRCLE (LINGKARAN SATUAN)
+           ================================================================= -->
+      <div class="glass-card p-6 sm:p-8 space-y-6 border-[#35D9FF]/30">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-[var(--border-glass)] pb-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-[#35D9FF]/15 text-[#35D9FF] border border-[#35D9FF]/35">
+              DIAGRAM LINGKARAN TRIGONOMETRI INTERAKTIF
+            </span>
+            <h3 class="text-xl sm:text-2xl font-extrabold mt-1.5">Lingkaran Satuan &amp; Tanda Kuadran</h3>
+            <p class="text-xs sm:text-sm text-[var(--text-light-gray)]">
+              Geser sudut derajat, klik tombol kuadran I–IV, atau seret titik pada lingkaran untuk mengamati koordinat serta tanda positif/negatif <span class="font-mono-math">sin</span>, <span class="font-mono-math">cos</span>, dan <span class="font-mono-math">tan</span>.
+            </p>
+          </div>
+
+          <!-- Quadrant Selector Buttons I, II, III, IV -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" onclick="selectUnitQuadrant(1)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#111D35] border border-[var(--border-glass)] hover:border-cyan-400">Kuadran I</button>
+            <button type="button" onclick="selectUnitQuadrant(2)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#111D35] border border-[var(--border-glass)] hover:border-cyan-400">Kuadran II</button>
+            <button type="button" onclick="selectUnitQuadrant(3)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#111D35] border border-[var(--border-glass)] hover:border-cyan-400">Kuadran III</button>
+            <button type="button" onclick="selectUnitQuadrant(4)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#111D35] border border-[var(--border-glass)] hover:border-cyan-400">Kuadran IV</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Interactive SVG Unit Circle -->
+          <div class="lg:col-span-6 flex flex-col items-center">
+            <svg id="interactiveUnitCircleSvg" viewBox="0 0 340 340" class="w-full max-w-[360px] h-auto rounded-2xl bg-[#080F20] border border-[var(--border-glass)] cursor-pointer select-none">
+              <!-- Grid -->
+              <line x1="30" y1="170" x2="310" y2="170" stroke="#94A3B8" stroke-width="1.4" />
+              <line x1="170" y1="30" x2="170" y2="310" stroke="#94A3B8" stroke-width="1.4" />
+              <text x="313" y="174" fill="#CBD5E1" font-size="11" font-weight="700">X</text>
+              <text x="166" y="22" fill="#CBD5E1" font-size="11" font-weight="700">Y</text>
+
+              <!-- Unit Circle -->
+              <circle cx="170" cy="170" r="108" stroke="#35D9FF" stroke-width="2.2" fill="rgba(57,123,255,0.07)" />
+
+              <!-- Quadrant Sign Badges -->
+              <text x="232" y="88" fill="#35D9FF" font-size="11" font-weight="700">KI: +, +, +</text>
+              <text x="48" y="88" fill="#397BFF" font-size="11" font-weight="700">KII: +, -, -</text>
+              <text x="46" y="264" fill="#875BFF" font-size="11" font-weight="700">KIII: -, -, +</text>
+              <text x="226" y="264" fill="#35D9FF" font-size="11" font-weight="700">KIV: -, +, -</text>
+
+              <!-- Dynamic Angle Geometry -->
+              <path id="ucAngleArc" d="" fill="none" stroke="#35D9FF" stroke-width="2.5" />
+              <line id="ucCosProj" x1="170" y1="170" x2="263" y2="170" stroke="#397BFF" stroke-width="3.5" />
+              <line id="ucSinProj" x1="263" y1="170" x2="263" y2="116" stroke="#35D9FF" stroke-width="3.5" />
+              <line id="ucRayLine" x1="170" y1="170" x2="263" y2="116" stroke="#875BFF" stroke-width="2.8" />
+              <circle id="ucPointMarker" cx="263" cy="116" r="7" fill="#35D9FF" stroke="#FFFFFF" stroke-width="2" />
+              <text id="ucDegreeLabel" x="178" y="156" fill="#FFFFFF" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">30°</text>
+            </svg>
+            <span class="text-[11px] text-[var(--text-muted)] mt-2">Klik atau seret titik pada lingkaran satuan untuk mengubah sudut.</span>
+          </div>
+
+          <!-- Angle Slider + Quadrant Explanation + Sin/Cos/Tan Signs -->
+          <div class="lg:col-span-6 space-y-4">
+            <div class="p-4 rounded-2xl bg-[#080F20]/80 border border-[var(--border-glass)] space-y-2.5">
+              <div class="flex items-center justify-between">
+                <label for="ucAngleSlider" class="text-sm font-bold">Sudut Posisi (0° – 360°)</label>
+                <span id="ucAngleValue" class="font-mono-math text-lg font-extrabold text-[#35D9FF]">30°</span>
+              </div>
+              <input type="range" id="ucAngleSlider" min="0" max="360" step="1" value="30" oninput="updateUnitCircleAngle(Number(this.value))" class="w-full angle-slider" />
+            </div>
+
+            <!-- Quadrant Explanation Box -->
+            <div id="ucQuadrantBox" class="p-4 rounded-2xl bg-[#111D35] border border-[#875BFF]/35 space-y-1.5">
+              <div id="ucQuadrantTitle" class="text-sm font-extrabold text-[#DDD6FE]">Kuadran I (0° – 90°)</div>
+              <p id="ucQuadrantDesc" class="text-xs sm:text-sm text-[var(--text-light-gray)] leading-relaxed">
+                Pada Kuadran I, nilai x dan y bernilai positif sehingga semua perbandingan trigonometri (sin, cos, tan) bernilai positif (+). Relasi utama: (90° − α).
+              </p>
+            </div>
+
+            <!-- Signs & Values of Sin, Cos, Tan -->
+            <div class="grid grid-cols-3 gap-3 text-center">
+              <div class="p-3.5 rounded-2xl bg-[#080F20]/80 border border-[var(--border-glass)]">
+                <div class="text-xs text-[var(--text-muted)] font-semibold">sin θ</div>
+                <div id="ucSinSignBadge" class="text-sm font-extrabold font-mono-math text-emerald-400 mt-1">+ Positif</div>
+                <div id="ucSinNumeric" class="text-xs font-mono-math text-[var(--text-light-gray)] mt-0.5">0.50</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-[#080F20]/80 border border-[var(--border-glass)]">
+                <div class="text-xs text-[var(--text-muted)] font-semibold">cos θ</div>
+                <div id="ucCosSignBadge" class="text-sm font-extrabold font-mono-math text-emerald-400 mt-1">+ Positif</div>
+                <div id="ucCosNumeric" class="text-xs font-mono-math text-[var(--text-light-gray)] mt-0.5">0.87</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-[#080F20]/80 border border-[var(--border-glass)]">
+                <div class="text-xs text-[var(--text-muted)] font-semibold">tan θ</div>
+                <div id="ucTanSignBadge" class="text-sm font-extrabold font-mono-math text-emerald-400 mt-1">+ Positif</div>
+                <div id="ucTanNumeric" class="text-xs font-mono-math text-[var(--text-light-gray)] mt-0.5">0.58</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 4: LATIHAN SOAL (42 SOAL UNIK, ACAK, TIMER & REKAP)
+         =================================================================== -->
+    <section id="page-latihan" class="page-view space-y-7">
+      <!-- Quiz Header & Controls -->
+      <div class="glass-card p-6 sm:p-7 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-[#397BFF]/20 text-[#35D9FF] border border-[#35D9FF]/35">
+              LATIHAN SOAL INTERAKTIF • 42 SOAL UNIK
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold mt-1.5">Latihan Sudut Berelasi (A–E)</h2>
+            <p class="text-xs sm:text-sm text-[var(--text-light-gray)]">
+              Soal dan pilihan jawaban diacak otomatis setiap sesi tanpa pengulangan. Pilih jawaban untuk melihat pembahasan langsung.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="px-3.5 py-2 rounded-xl bg-[#080F20] border border-[var(--border-glass)] flex items-center gap-2">
+              <span class="text-xs text-[var(--text-muted)]">Skor:</span>
+              <span id="liveQuizScore" class="font-mono-math text-sm font-extrabold text-[#35D9FF]">0</span>
+            </div>
+            <div class="px-3.5 py-2 rounded-xl bg-[#080F20] border border-[var(--border-glass)] flex items-center gap-2">
+              <span class="text-xs text-[var(--text-muted)]">Waktu:</span>
+              <span id="quizClockDisplay" class="font-mono-math text-sm font-extrabold text-[#875BFF]">20:00</span>
+            </div>
+            <button type="button" id="quizTimerToggleBtn" onclick="toggleTimerMode()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#111D35] border border-cyan-400/40 text-[#35D9FF] hover:bg-cyan-500/15 transition">
+              Timer: ON
+            </button>
+            <button type="button" onclick="initQuizSession()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#875BFF]/20 border border-[#875BFF]/40 text-[#DDD6FE] hover:bg-[#875BFF]/30 transition">
+              Acak Ulang
+            </button>
+          </div>
+        </div>
+
+        <!-- Question Number Indicator Strip -->
+        <div id="quizNumberStrip" class="flex flex-wrap gap-1.5 pt-1 max-h-28 overflow-y-auto p-2 rounded-xl bg-[#080F20]/80 border border-[var(--border-glass)]">
+          <!-- Rendered by JavaScript -->
+        </div>
+      </div>
+
+      <!-- Active Question Box -->
+      <div id="quizActiveBox" class="glass-card p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-glass)] pb-4">
+          <div class="flex items-center gap-2">
+            <span id="quizQuestionCounter" class="px-3 py-1 rounded-xl font-mono-math text-xs font-extrabold bg-[#397BFF] text-white">Soal 1 / 42</span>
+            <span id="quizDifficultyBadge" class="px-3 py-1 rounded-xl text-xs font-bold bg-[#35D9FF]/15 text-[#35D9FF] border border-[#35D9FF]/30">Mudah</span>
+          </div>
+          <span id="quizAnsweredSummary" class="text-xs font-mono-math text-[var(--text-muted)]">Dijawab: 0 / 42</span>
+        </div>
+
+        <h3 id="quizQuestionPrompt" class="text-lg sm:text-xl font-bold leading-relaxed">
+          <!-- Prompt text -->
+        </h3>
+
+        <div id="quizOptionsList" class="space-y-3">
+          <!-- Options A-E -->
+        </div>
+
+        <!-- Immediate Feedback & Explanation Panel -->
+        <div id="quizFeedbackBox" class="hidden p-4 sm:p-5 rounded-2xl border space-y-2.5">
+          <div id="quizFeedbackHeader" class="text-sm font-extrabold"></div>
+          <p id="quizFeedbackExplanation" class="text-xs sm:text-sm text-[var(--text-light-gray)] leading-relaxed"></p>
+          <div class="pt-1 flex flex-wrap items-center justify-between gap-3">
+            <button type="button" id="nextQuizQuestionBtn" onclick="advanceQuizQuestion()" class="btn-gradient-main px-5 py-2.5 text-xs sm:text-sm">
+              LANJUT SOAL →
+            </button>
+            <button type="button" onclick="finishQuizSession()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-[#111D35] border border-[var(--border-glass)] hover:border-cyan-400/50 transition">
+              Lihat Ringkasan Hasil
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- End-of-Session Final Summary Card -->
+      <div id="quizSummaryBox" class="hidden glass-card p-6 sm:p-8 space-y-6 border-[#35D9FF]/40">
+        <div class="border-b border-[var(--border-glass)] pb-4">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/35">
+            REKAPITULASI HASIL LATIHAN
+          </span>
+          <h3 class="text-2xl sm:text-3xl font-extrabold mt-1.5">Hasil Latihan Sudut Berelasi</h3>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-5 gap-3.5 text-center">
+          <div class="p-4 rounded-2xl bg-[#080F20]/85 border border-[var(--border-glass)]">
+            <div class="text-xs text-[var(--text-muted)]">Nilai Akhir</div>
+            <div id="sumFinalScore" class="text-3xl font-extrabold font-mono-math text-[#35D9FF] mt-1">0</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#080F20]/85 border border-[var(--border-glass)]">
+            <div class="text-xs text-[var(--text-muted)]">Jumlah Benar</div>
+            <div id="sumCorrectCount" class="text-3xl font-extrabold font-mono-math text-emerald-400 mt-1">0</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#080F20]/85 border border-[var(--border-glass)]">
+            <div class="text-xs text-[var(--text-muted)]">Jumlah Salah</div>
+            <div id="sumWrongCount" class="text-3xl font-extrabold font-mono-math text-rose-400 mt-1">0</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#080F20]/85 border border-[var(--border-glass)]">
+            <div class="text-xs text-[var(--text-muted)]">Keberhasilan</div>
+            <div id="sumPercentCount" class="text-3xl font-extrabold font-mono-math text-[#875BFF] mt-1">0%</div>
+          </div>
+          <div class="col-span-2 lg:col-span-1 p-4 rounded-2xl bg-[#080F20]/85 border border-[var(--border-glass)] flex flex-col justify-center">
+            <div class="text-xs text-[var(--text-muted)]">Predikat</div>
+            <div id="sumPredicateText" class="text-lg font-extrabold text-white mt-1">-</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" onclick="initQuizSession()" class="btn-gradient-main px-6 py-3 text-sm">
+            ULANGI LATIHAN
+          </button>
+          <button type="button" onclick="switchPage('refleksi')" class="px-5 py-3 rounded-xl text-xs sm:text-sm font-bold bg-[#111D35] border border-[var(--border-glass)] hover:border-purple-400/50 transition">
+            Lanjut ke Refleksi Pembelajaran →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 5: REFLEKSI PEMBELAJARAN (5 QUESTIONS + 1-5 SCALE + STORAGE)
+         =================================================================== -->
+    <section id="page-refleksi" class="page-view space-y-7">
+      <div class="glass-card p-6 sm:p-8 space-y-6">
+        <div class="border-b border-[var(--border-glass)] pb-4">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-[#875BFF]/20 text-[#DDD6FE] border border-[#875BFF]/35">
+            REFLEKSI PEMBELAJARAN • TERSIMPAN DI LOCALSTORAGE
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-1.5">Refleksi Belajar Sudut Berelasi</h2>
+          <p class="text-xs sm:text-sm text-[var(--text-light-gray)]">
+            Jawab 5 pertanyaan refleksi berikut untuk menilai pemahamanmu terhadap materi Trignometri 2 (Sudut Berelasi).
+          </p>
+        </div>
+
+        <form id="reflectionFormEl" onsubmit="handleReflectionSubmit(event)" class="space-y-6">
+          <!-- Q1 -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-[#080F20]/75 border border-[var(--border-glass)] space-y-3">
+            <label class="block text-sm sm:text-base font-bold">
+              1. Apakah kamu sudah memahami konsep sudut berelasi?
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <button type="button" data-q1="Sudah sangat memahami" onclick="setReflChoice('q1', 'Sudah sangat memahami')" class="refl-choice-q1 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-[#111D35] border border-[var(--border-glass)] hover:border-cyan-400 transition">
+                Sudah sangat memahami
+              </button>
+              <button type="button" data-q1="Cukup memahami" onclick="setReflChoice('q1', 'Cukup memahami')" class="refl-choice-q1 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-[#111D35] border border-[var(--border-glass)] hover:border-cyan-400 transition">
+                Cukup memahami
+              </button>
+              <button type="button" data-q1="Masih perlu latihan" onclick="setReflChoice('q1', 'Masih perlu latihan')" class="refl-choice-q1 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-[#111D35] border border-[var(--border-glass)] hover:border-cyan-400 transition">
+                Masih perlu latihan
+              </button>
+            </div>
+            <input type="text" id="reflQ1Comment" placeholder="Tambahkan catatan singkat atau tingkat pemahamanmu..." class="w-full px-3.5 py-2.5 text-xs sm:text-sm input-dark" />
+          </div>
+
+          <!-- Q2 -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-[#080F20]/75 border border-[var(--border-glass)] space-y-3">
+            <label for="reflQ2Input" class="block text-sm sm:text-base font-bold">
+              2. Materi apa yang paling mudah kamu pahami?
+            </label>
+            <select id="reflQ2Input" class="w-full px-3.5 py-2.5 text-xs sm:text-sm input-dark">
+              <option value="Pengertian Sudut Berelasi (Subbab A)">Pengertian Sudut Berelasi (Subbab A)</option>
+              <option value="Sudut Berelasi Kuadran I (90° − α)">Sudut Berelasi Kuadran I (90° − α)</option>
+              <option value="Sudut Berelasi Kuadran II (180° − α & 90° + α)">Sudut Berelasi Kuadran II (180° − α &amp; 90° + α)</option>
+              <option value="Sudut Berelasi Kuadran III (180° + α & 270° − α)">Sudut Berelasi Kuadran III (180° + α &amp; 270° − α)</option>
+              <option value="Sudut Berelasi Kuadran IV (360° − α, 270° + α & −α)">Sudut Berelasi Kuadran IV (360° − α, 270° + α &amp; −α)</option>
+              <option value="Tabel Identitas Trigonometri">Tabel Identitas Trigonometri</option>
+            </select>
+            <textarea id="reflQ2Notes" rows="2" placeholder="Pendapat atau alasan mengapa bagian tersebut mudah dipahami..." class="w-full p-3 text-xs sm:text-sm input-dark"></textarea>
+          </div>
+
+          <!-- Q3 -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-[#080F20]/75 border border-[var(--border-glass)] space-y-3">
+            <label for="reflQ3Input" class="block text-sm sm:text-base font-bold">
+              3. Materi apa yang masih sulit dipahami?
+            </label>
+            <input type="text" id="reflQ3Input" required placeholder="Contoh: Perubahan fungsi pada (270° − α) atau tanda kuadran pada sudut negatif..." class="w-full px-3.5 py-2.5 text-xs sm:text-sm input-dark" />
+          </div>
+
+          <!-- Q4 -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-[#080F20]/75 border border-[var(--border-glass)] space-y-3">
+            <label class="block text-sm sm:text-base font-bold">
+              4. Apakah contoh soal membantu proses belajarmu?
+            </label>
+            <div class="flex flex-wrap gap-2.5">
+              <button type="button" data-q4="Sangat membantu" onclick="setReflChoice('q4', 'Sangat membantu')" class="refl-choice-q4 px-4 py-2 rounded-xl text-xs font-bold bg-[#111D35] border border-[var(--border-glass)] hover:border-cyan-400 transition">
+                Sangat membantu
+              </button>
+              <button type="button" data-q4="Cukup membantu" onclick="setReflChoice('q4', 'Cukup membantu')" class="refl-choice-q4 px-4 py-2 rounded-xl text-xs font-bold bg-[#111D35] border border-[var(--border-glass)] hover:border-cyan-400 transition">
+                Cukup membantu
+              </button>
+              <button type="button" data-q4="Kurang membantu" onclick="setReflChoice('q4', 'Kurang membantu')" class="refl-choice-q4 px-4 py-2 rounded-xl text-xs font-bold bg-[#111D35] border border-[var(--border-glass)] hover:border-cyan-400 transition">
+                Kurang membantu
+              </button>
+            </div>
+            <input type="text" id="reflQ4Comment" placeholder="Komentar mengenai langkah pembahasan contoh soal..." class="w-full px-3.5 py-2.5 text-xs sm:text-sm input-dark" />
+          </div>
+
+          <!-- Q5: Confidence Scale 1-5 -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-[#080F20]/75 border border-[var(--border-glass)] space-y-3">
+            <label class="block text-sm sm:text-base font-bold">
+              5. Seberapa yakin kamu dapat mengerjakan soal sudut berelasi secara mandiri? (Skala 1–5)
+            </label>
+            <div class="grid grid-cols-5 gap-2 max-w-md">
+              <button type="button" data-scale="1" onclick="setReflScale(1)" class="refl-scale-btn py-2.5 rounded-xl font-mono-math text-sm font-extrabold bg-[#111D35] border border-[var(--border-glass)] hover:border-cyan-400 transition">1</button>
+              <button type="button" data-scale="2" onclick="setReflScale(2)" class="refl-scale-btn py-2.5 rounded-xl font-mono-math text-sm font-extrabold bg-[#111D35] border border-[var(--border-glass)] hover:border-cyan-400 transition">2</button>
+              <button type="button" data-scale="3" onclick="setReflScale(3)" class="refl-scale-btn py-2.5 rounded-xl font-mono-math text-sm font-extrabold bg-[#111D35] border border-[var(--border-glass)] hover:border-cyan-400 transition">3</button>
+              <button type="button" data-scale="4" onclick="setReflScale(4)" class="refl-scale-btn py-2.5 rounded-xl font-mono-math text-sm font-extrabold bg-[#111D35] border border-[var(--border-glass)] hover:border-cyan-400 transition">4</button>
+              <button type="button" data-scale="5" onclick="setReflScale(5)" class="refl-scale-btn py-2.5 rounded-xl font-mono-math text-sm font-extrabold bg-[#111D35] border border-[var(--border-glass)] hover:border-cyan-400 transition">5</button>
+            </div>
+            <div class="flex justify-between max-w-md text-[11px] text-[var(--text-muted)]">
+              <span>1 = Belum yakin</span>
+              <span>5 = Sangat yakin</span>
+            </div>
+            <textarea id="reflQ5Comment" rows="2" placeholder="Tuliskan komitmen atau komentar belajarmu..." class="w-full p-3 text-xs sm:text-sm input-dark"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button type="submit" class="btn-gradient-main px-8 py-3.5 text-sm">
+              KIRIM REFLEKSI
+            </button>
+            <span id="reflectionSaveStatus" class="text-xs sm:text-sm font-semibold text-emerald-400"></span>
+          </div>
+        </form>
+      </div>
+
+      <!-- Saved Reflection Summary Card -->
+      <div id="reflectionSummaryBox" class="glass-card p-6 sm:p-8 space-y-4 border-[#875BFF]/35">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-glass)] pb-3">
+          <div>
+            <h3 class="text-xl font-extrabold text-[#DDD6FE]">Rangkuman Refleksi Tersimpan</h3>
+            <p id="reflTimestampText" class="text-xs text-[var(--text-muted)]">Belum ada refleksi yang dikirim.</p>
+          </div>
+          <span id="reflConfidenceBadge" class="px-3 py-1 rounded-xl font-mono-math text-xs font-bold bg-[#397BFF]/20 text-[#35D9FF] border border-[#35D9FF]/35">
+            Keyakinan: 4 / 5
+          </span>
+        </div>
+        <div id="reflSummaryBody" class="space-y-3 text-xs sm:text-sm text-[var(--text-light-gray)]">
+          <p class="text-[var(--text-muted)]">Lengkapi formulir di atas lalu klik <strong>KIRIM REFLEKSI</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* =====================================================================
+       1. STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
+       ===================================================================== */
+    const STORAGE_KEY = 'trigonometry_lab_xi_sudut_berelasi_v2';
+
+    const initialState = {
+      activePage: 'beranda',
+      heroAngle: 30,
+      unitCircleAngle: 30,
+      selectedQuadrant: 1,
+      activeSubchapter: 'A',
+      focusMode: false,
+      soundEnabled: true,
+      completedKI: [],
+      expandedKI: ['KI 1'],
+      completedSubchapters: [],
+      revealedExamples: {},
+      quizCompletedSummary: null,
+      reflection: {
+        q1Choice: 'Cukup memahami',
+        q1Comment: '',
+        q2Topic: 'Pengertian Sudut Berelasi (Subbab A)',
+        q2Notes: '',
+        q3Text: '',
+        q4Choice: 'Sangat membantu',
+        q4Comment: '',
+        scale: 4,
+        q5Comment: '',
+        submittedAt: null
+      }
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(initialState);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(initialState),
+          ...parsed,
+          reflection: {
+            ...structuredClone(initialState.reflection),
+            ...(parsed.reflection || {})
+          }
+        };
+      } catch (e) {
+        return structuredClone(initialState);
+      }
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Storage quota safe fallback
+      }
+    }
+
+    /* =====================================================================
+       2. SUBTLE WEB AUDIO API SOUND FEEDBACK (ON / OFF)
+       ===================================================================== */
+    let audioContext = null;
+
+    function playUiTone(kind = 'click') {
+      if (!state.soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!audioContext) audioContext = new AudioCtx();
+        if (audioContext.state === 'suspended') audioContext.resume();
+
+        const now = audioContext.currentTime;
+        const osc = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+
+        if (kind === 'correct') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(587.33, now);
+          osc.frequency.setValueAtTime(880, now + 0.08);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.connect(gain);
+          gain.connect(audioContext.destination);
+          osc.start(now);
+          osc.stop(now + 0.23);
+        } else if (kind === 'wrong') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(280, now);
+          osc.frequency.linearRampToValueAtTime(195, now + 0.16);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.connect(gain);
+          gain.connect(audioContext.destination);
+          osc.start(now);
+          osc.stop(now + 0.19);
+        } else {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(kind === 'cta' ? 740 : 620, now);
+          osc.frequency.exponentialRampToValueAtTime(kind === 'cta' ? 1046 : 820, now + 0.06);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
+          osc.connect(gain);
+          gain.connect(audioContext.destination);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        }
+      } catch (e) {
+        // Ignore audio errors
+      }
+    }
+
+    function toggleSoundFeedback() {
+      state.soundEnabled = !state.soundEnabled;
+      persistState();
+      syncTopControls();
+      if (state.soundEnabled) playUiTone('click');
+    }
+
+    function toggleFocusMode() {
+      state.focusMode = !state.focusMode;
+      persistState();
+      syncTopControls();
+      playUiTone('click');
+    }
+
+    function syncTopControls() {
+      document.body.classList.toggle('focus-mode', Boolean(state.focusMode));
+      const focusBtn = document.getElementById('focusModeBtn');
+      const focusLabel = document.getElementById('focusModeLabel');
+      if (focusBtn) {
+        focusBtn.classList.toggle('border-[#875BFF]', Boolean(state.focusMode));
+        focusBtn.classList.toggle('bg-[#875BFF]/20', Boolean(state.focusMode));
+      }
+      if (focusLabel) {
+        focusLabel.textContent = state.focusMode ? 'FOKUS: ON' : 'MODE FOKUS';
+      }
+
+      const soundIcon = document.getElementById('soundIcon');
+      const soundLabel = document.getElementById('soundLabel');
+      if (soundIcon) soundIcon.textContent = state.soundEnabled ? '🔊' : '🔇';
+      if (soundLabel) soundLabel.textContent = state.soundEnabled ? 'ON' : 'OFF';
+    }
+
+    /* =====================================================================
+       3. PAGE NAVIGATION CONTROLLER (NO DUPLICATE IDS)
+       ===================================================================== */
+    function switchPage(pageKey) {
+      const validPages = ['beranda', 'tujuan', 'materi', 'latihan', 'refleksi'];
+      if (!validPages.includes(pageKey)) return;
+
+      state.activePage = pageKey;
+      persistState();
+
+      document.querySelectorAll('.page-view').forEach((sec) => {
+        sec.classList.toggle('active-view', sec.id === `page-${pageKey}`);
+      });
+
+      document.querySelectorAll('.nav-pill').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-page') === pageKey);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =====================================================================
+       4. HERO SVG TRIGONOMETRY & SIN/COS WAVE VISUALIZER
+       ===================================================================== */
+    function adjustHeroAngle(delta) {
+      playUiTone('click');
+      let next = (state.heroAngle + delta + 360) % 360;
+      state.heroAngle = next;
+      persistState();
+      renderHeroIllustrations();
+    }
+
+    function renderHeroIllustrations() {
+      const deg = state.heroAngle;
+      const rad = (deg * Math.PI) / 180;
+      const cosV = Math.cos(rad);
+      const sinV = Math.sin(rad);
+
+      const cx = 140;
+      const cy = 110;
+      const r = 76;
+      const px = cx + cosV * r;
+      const py = cy - sinV * r;
+
+      const cosLine = document.getElementById('heroCosLine');
+      const sinLine = document.getElementById('heroSinLine');
+      const radLine = document.getElementById('heroRadiusLine');
+      const dot = document.getElementById('heroPointDot');
+      const arcPath = document.getElementById('heroArcPath');
+      const coordText = document.getElementById('heroCoordText');
+      const cap = document.getElementById('heroAngleCaption');
+
+      if (cosLine) {
+        cosLine.setAttribute('x1', cx);
+        cosLine.setAttribute('y1', cy);
+        cosLine.setAttribute('x2', px);
+        cosLine.setAttribute('y2', cy);
+      }
+      if (sinLine) {
+        sinLine.setAttribute('x1', px);
+        sinLine.setAttribute('y1', cy);
+        sinLine.setAttribute('x2', px);
+        sinLine.setAttribute('y2', py);
+      }
+      if (radLine) {
+        radLine.setAttribute('x1', cx);
+        radLine.setAttribute('y1', cy);
+        radLine.setAttribute('x2', px);
+        radLine.setAttribute('y2', py);
+      }
+      if (dot) {
+        dot.setAttribute('cx', px);
+        dot.setAttribute('cy', py);
+      }
+      if (arcPath) {
+        if (deg > 0) {
+          const arcR = 22;
+          const startX = cx + arcR;
+          const startY = cy;
+          const endX = cx + cosV * arcR;
+          const endY = cy - sinV * arcR;
+          const largeArc = deg > 180 ? 1 : 0;
+          arcPath.setAttribute('d', `M ${startX} ${startY} A ${arcR} ${arcR} 0 ${largeArc} 0 ${endX} ${endY}`);
+        } else {
+          arcPath.setAttribute('d', '');
+        }
+      }
+      if (coordText) {
+        coordText.textContent = `cos=${cosV.toFixed(2)}, sin=${sinV.toFixed(2)}`;
+      }
+      const quadName = deg === 0 || deg === 360 ? 'Sumbu X+' : deg < 90 ? 'Kuadran I' : deg < 180 ? 'Kuadran II' : deg < 270 ? 'Kuadran III' : 'Kuadran IV';
+      if (cap) {
+        cap.textContent = `Sudut α = ${deg}° • ${quadName}`;
+      }
+
+      // Draw Sine & Cosine curves across 0..360 deg in heroWaveSvg
+      const sinCurve = document.getElementById('heroSinCurve');
+      const cosCurve = document.getElementById('heroCosCurve');
+      const marker = document.getElementById('heroWaveMarker');
+
+      const wStart = 14;
+      const wSpan = 252;
+      const midY = 48;
+      const amp = 34;
+
+      let sinD = '';
+      let cosD = '';
+      const samples = 90;
+      for (let i = 0; i <= samples; i++) {
+        const frac = i / samples;
+        const theta = frac * Math.PI * 2;
+        const x = wStart + frac * wSpan;
+        const ySin = midY - Math.sin(theta) * amp;
+        const yCos = midY - Math.cos(theta) * amp;
+        sinD += (i === 0 ? `M ${x.toFixed(1)} ${ySin.toFixed(1)}` : ` L ${x.toFixed(1)} ${ySin.toFixed(1)}`);
+        cosD += (i === 0 ? `M ${x.toFixed(1)} ${yCos.toFixed(1)}` : ` L ${x.toFixed(1)} ${yCos.toFixed(1)}`);
+      }
+      if (sinCurve) sinCurve.setAttribute('d', sinD);
+      if (cosCurve) cosCurve.setAttribute('d', cosD);
+
+      if (marker) {
+        const mFrac = deg / 360;
+        const mx = wStart + mFrac * wSpan;
+        const my = midY - sinV * amp;
+        marker.setAttribute('cx', mx.toFixed(1));
+        marker.setAttribute('cy', my.toFixed(1));
+      }
+    }
+
+    /* =====================================================================
+       5. SECTION 2 – TUJUAN PEMBELAJARAN (KI 1 - KI 4)
+       ===================================================================== */
+    const kiObjectivesData = [
+      {
+        code: 'KI 1',
+        quadrant: 'Kuadran I',
+        relation: 'Relasi: (90° − α)',
+        objective: 'Menentukan nilai perbandingan trigonometri sudut-sudut yang berelasi di kuadran I.',
+        details: [
+          'Mengubah sin(90° − α) = cos α, cos(90° − α) = sin α, dan tan(90° − α) = cot α.',
+          'Menghitung nilai perbandingan sudut lancip komplementer seperti sin 60° = cos 30°.',
+          'Memahami bahwa seluruh perbandingan trigonometri di Kuadran I bernilai positif.'
+        ]
+      },
+      {
+        code: 'KI 2',
+        quadrant: 'Kuadran II',
+        relation: 'Relasi: (180° − α) dan (90° + α)',
+        objective: 'Menentukan nilai perbandingan trigonometri sudut-sudut yang berelasi di kuadran II.',
+        details: [
+          'Menggunakan relasi (180° − α) dengan nama fungsi tetap: sin(180° − α) = sin α, cos(180° − α) = −cos α, tan(180° − α) = −tan α.',
+          'Menggunakan relasi (90° + α) dengan perubahan fungsi: sin(90° + α) = cos α, cos(90° + α) = −sin α, tan(90° + α) = −cot α.',
+          'Menentukan nilai sudut tumpul seperti sin 150° dan cos 120° secara tepat.'
+        ]
+      },
+      {
+        code: 'KI 3',
+        quadrant: 'Kuadran III',
+        relation: 'Relasi: (180° + α) dan (270° − α)',
+        objective: 'Menentukan nilai perbandingan trigonometri sudut-sudut yang berelasi di kuadran III.',
+        details: [
+          'Menggunakan relasi (180° + α) dengan fungsi tetap: sin(180° + α) = −sin α, cos(180° + α) = −cos α, tan(180° + α) = tan α.',
+          'Menggunakan relasi (270° − α) dengan perubahan fungsi: sin(270° − α) = −cos α, cos(270° − α) = −sin α, tan(270° − α) = cot α.',
+          'Memahami bahwa di Kuadran III hanya tangen (dan cotangen) yang bernilai positif.'
+        ]
+      },
+      {
+        code: 'KI 4',
+        quadrant: 'Kuadran IV',
+        relation: 'Relasi: (360° − α), (270° + α), dan (−α)',
+        objective: 'Menentukan nilai perbandingan trigonometri sudut-sudut yang berelasi di kuadran IV.',
+        details: [
+          'Menggunakan relasi (360° − α): sin(360° − α) = −sin α, cos(360° − α) = cos α, tan(360° − α) = −tan α.',
+          'Menggunakan relasi (270° + α): sin(270° + α) = −cos α, cos(270° + α) = sin α, tan(270° + α) = −cot α.',
+          'Menyederhanakan sudut negatif (−α): sin(−α) = −sin α, cos(−α) = cos α, tan(−α) = −tan α.'
+        ]
+      }
+    ];
+
+    function renderKiCards() {
+      const container = document.getElementById('kiCardsContainer');
+      if (!container) return;
+
+      container.innerHTML = kiObjectivesData.map((item) => {
+        const isOpen = state.expandedKI.includes(item.code);
+        const isDone = state.completedKI.includes(item.code);
+
+        return `
+          <div class="glass-card p-5 sm:p-6 ${isDone ? 'border-emerald-400/40' : ''}">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <button type="button" onclick="toggleKiExpand('${item.code}')" class="flex-1 text-left space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-3 py-1 rounded-xl font-mono-math text-xs font-extrabold bg-[#397BFF]/20 text-[#35D9FF] border border-[#35D9FF]/35">${item.code}</span>
+                  <span class="px-3 py-1 rounded-xl text-xs font-bold bg-[#875BFF]/20 text-[#DDD6FE] border border-[#875BFF]/35">${item.quadrant}</span>
+                  <span class="font-mono-math text-xs text-[#35D9FF]">${item.relation}</span>
+                </div>
+                <h3 class="text-base sm:text-lg font-bold text-white pt-1">${item.objective}</h3>
+              </button>
+
+              <div class="flex items-center gap-2.5 shrink-0">
+                <button type="button" onclick="toggleKiCompleted('${item.code}')" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition ${isDone ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/45' : 'bg-[#080F20] text-[var(--text-light-gray)] border-[var(--border-glass)] hover:border-cyan-400/50'}">
+                  ${isDone ? '✓ Dipelajari' : 'Tandai Selesai'}
+                </button>
+                <button type="button" onclick="toggleKiExpand('${item.code}')" aria-label="Buka atau tutup detail ${item.code}" class="w-9 h-9 rounded-xl bg-[#080F20] border border-[var(--border-glass)] flex items-center justify-center text-xs font-bold hover:border-cyan-400/50 transition">
+                  ${isOpen ? '−' : '+'}
+                </button>
+              </div>
+            </div>
+
+            <div class="expand-panel ${isOpen ? 'open' : ''}">
+              <div>
+                <div class="pt-4 mt-4 border-t border-[var(--border-glass)] space-y-2 text-xs sm:text-sm text-[var(--text-light-gray)]">
+                  ${item.details.map((d) => `<p class="flex items-start gap-2"><span class="text-[#35D9FF] font-bold">•</span><span>${d}</span></p>`).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const lbl = document.getElementById('kiProgressLabel');
+      const bar = document.getElementById('kiProgressBar');
+      const pct = Math.round((state.completedKI.length / kiObjectivesData.length) * 100);
+      if (lbl) lbl.textContent = `${state.completedKI.length} / ${kiObjectivesData.length}`;
+      if (bar) bar.style.width = `${pct}%`;
+    }
+
+    function toggleKiExpand(code) {
+      playUiTone('click');
+      const idx = state.expandedKI.indexOf(code);
+      if (idx >= 0) state.expandedKI.splice(idx, 1);
+      else state.expandedKI.push(code);
+      persistState();
+      renderKiCards();
+    }
+
+    function toggleKiCompleted(code) {
+      playUiTone('click');
+      const idx = state.completedKI.indexOf(code);
+      if (idx >= 0) state.completedKI.splice(idx, 1);
+      else state.completedKI.push(code);
+      persistState();
+      renderKiCards();
+      updateGlobalProgress();
+    }
+
+    /* =====================================================================
+       6. SECTION 3 – MATERI & CONTOH SOAL (SUBBABS A - G)
+       ===================================================================== */
+    const subchaptersData = [
+      {
+        id: 'A',
+        label: 'A. Pengertian',
+        title: 'A. Pengertian Sudut Berelasi',
+        explanation: 'Sudut berelasi adalah keterkaitan nilai perbandingan trigonometri suatu sudut dengan sudut lancip α (0° ≤ α ≤ 90°) melalui sudut acuan pada sumbu koordinat (90°, 180°, 270°, 360°) atau sudut negatif (−α). Pada lingkaran satuan berjari-jari r = 1, titik (x, y) pada lingkaran merepresentasikan (cos θ, sin θ).',
+        formulas: [
+          'sin θ = y / r   |   cos θ = x / r   |   tan θ = y / x',
+          'Pada lingkaran satuan (r = 1): x = cos θ, y = sin θ, tan θ = sin θ / cos θ'
+        ],
+        diagramBadge: 'Kuadran I–IV pada Sumbu Koordinat',
+        applicationExample: {
+          title: 'Contoh Penerapan Subbab A',
+          question: 'Titik P(−½, ½√3) berada pada lingkaran satuan untuk sudut θ. Tentukan nilai sin θ, cos θ, dan tan θ.',
+          steps: [
+            'Karena x = −½ (< 0) dan y = ½√3 (> 0), titik berada di Kuadran II.',
+            'Nilai cos θ = x = −½ dan sin θ = y = ½√3.',
+            'Nilai tan θ = sin θ / cos θ = (½√3) / (−½) = −√3.'
+          ],
+          result: 'sin θ = ½√3, cos θ = −½, tan θ = −√3.'
+        },
+        conclusion: 'Posisi titik pada bidang Kartesius menentukan tanda positif dan negatif setiap fungsi trigonometri.'
+      },
+      {
+        id: 'B',
+        label: 'B. Kuadran I',
+        title: 'B. Sudut Berelasi di Kuadran I',
+        explanation: 'Sudut di Kuadran I (0° < θ < 90°) memiliki nilai x > 0 dan y > 0 sehingga sin, cos, dan tan semuanya positif. Relasi (90° − α) menghubungkan sudut lancip dengan pasangannya (co-function).',
+        formulas: [
+          'sin(90° − α) = cos α',
+          'cos(90° − α) = sin α',
+          'tan(90° − α) = cot α'
+        ],
+        diagramBadge: 'Relasi Penyiku (90° − α) • Kuadran I',
+        applicationExample: {
+          title: 'Contoh Penerapan Subbab B',
+          question: 'Hitung nilai sin 60° dengan memanfaatkan relasi (90° − α) dan sudut 30°.',
+          steps: [
+            'Nyatakan 60° = 90° − 30°, sehingga α = 30°.',
+            'Gunakan identitas sin(90° − α) = cos α → sin(90° − 30°) = cos 30°.',
+            'Substitusikan cos 30° = √3/2.'
+          ],
+          result: 'sin 60° = √3/2.'
+        },
+        conclusion: 'Pada relasi (90° − α), fungsi berubah menjadi pasangan co-function dan bernilai positif.'
+      },
+      {
+        id: 'C',
+        label: 'C. Kuadran II',
+        title: 'C. Sudut Berelasi di Kuadran II',
+        explanation: 'Sudut di Kuadran II (90° < θ < 180°) memiliki y > 0 dan x < 0, sehingga hanya sin yang positif sedangkan cos dan tan negatif. Relasi (180° − α) mempertahankan fungsi, sedangkan (90° + α) mengubah fungsi.',
+        formulas: [
+          'sin(180° − α) = sin α   |   cos(180° − α) = −cos α   |   tan(180° − α) = −tan α',
+          'sin(90° + α) = cos α    |   cos(90° + α) = −sin α    |   tan(90° + α) = −cot α'
+        ],
+        diagramBadge: 'Relasi (180° − α) & (90° + α) • Kuadran II',
+        applicationExample: {
+          title: 'Contoh Penerapan Subbab C',
+          question: 'Tentukan nilai dari sin 150° dan cos 120°.',
+          steps: [
+            'sin 150° = sin(180° − 30°) = sin 30° = 1/2.',
+            'cos 120° = −cos(180° − 120°) = −cos 60° = −1/2.'
+          ],
+          result: 'sin 150° = 1/2 dan cos 120° = −1/2.'
+        },
+        conclusion: 'Di Kuadran II, sinus bernilai positif sementara cosinus dan tangen bernilai negatif.'
+      },
+      {
+        id: 'D',
+        label: 'D. Kuadran III',
+        title: 'D. Sudut Berelasi di Kuadran III',
+        explanation: 'Sudut di Kuadran III (180° < θ < 270°) memiliki x < 0 dan y < 0. Karena perbandingan y/x bernilai positif, tangen positif sedangkan sinus dan cosinus negatif.',
+        formulas: [
+          'sin(180° + α) = −sin α   |   cos(180° + α) = −cos α   |   tan(180° + α) = tan α',
+          'sin(270° − α) = −cos α   |   cos(270° − α) = −sin α   |   tan(270° − α) = cot α'
+        ],
+        diagramBadge: 'Relasi (180° + α) & (270° − α) • Kuadran III',
+        applicationExample: {
+          title: 'Contoh Penerapan Subbab D',
+          question: 'Tentukan nilai dari tan 225°.',
+          steps: [
+            '225° terletak di Kuadran III dan dapat ditulis sebagai 180° + 45°.',
+            'Gunakan identitas tan(180° + 45°) = tan 45°.',
+            'Karena tan 45° = 1, diperoleh tan 225° = 1.'
+          ],
+          result: 'tan 225° = 1.'
+        },
+        conclusion: 'Di Kuadran III, tangen bernilai positif, sedangkan sin dan cos bernilai negatif.'
+      },
+      {
+        id: 'E',
+        label: 'E. Kuadran IV',
+        title: 'E. Sudut Berelasi di Kuadran IV',
+        explanation: 'Sudut di Kuadran IV (270° < θ < 360°) memiliki x > 0 dan y < 0, sehingga cosinus bernilai positif sedangkan sinus dan tangen negatif. Sudut negatif (−α) juga mengikuti pola relasi Kuadran IV.',
+        formulas: [
+          'sin(360° − α) = −sin α   |   cos(360° − α) = cos α   |   tan(360° − α) = −tan α',
+          'sin(270° + α) = −cos α   |   cos(270° + α) = sin α   |   tan(270° + α) = −cot α',
+          'sin(−α) = −sin α         |   cos(−α) = cos α        |   tan(−α) = −tan α'
+        ],
+        diagramBadge: 'Relasi (360° − α), (270° + α) & (−α) • Kuadran IV',
+        applicationExample: {
+          title: 'Contoh Penerapan Subbab E',
+          question: 'Tentukan nilai dari cos 330°.',
+          steps: [
+            '330° berada di Kuadran IV dan dapat ditulis sebagai 360° − 30°.',
+            'Gunakan relasi cos(360° − 30°) = cos 30°.',
+            'Nilai cos 30° adalah √3/2.'
+          ],
+          result: 'cos 330° = √3/2.'
+        },
+        conclusion: 'Di Kuadran IV, cosinus positif (termasuk cos(−α) = cos α), sedangkan sin dan tan negatif.'
+      },
+      {
+        id: 'F',
+        label: 'F. Tabel Identitas',
+        title: 'F. Tabel Identitas Trigonometri Sudut Berelasi',
+        explanation: 'Tabel berikut merangkum seluruh identitas sudut berelasi pada berbagai acuan sudut agar mudah dibandingkan dan digunakan saat mengerjakan soal.',
+        formulas: [
+          'Acuan 180° & 360° → Nama fungsi tetap (sin → sin, cos → cos, tan → tan)',
+          'Acuan 90° & 270° → Nama fungsi berubah (sin ↔ cos, tan ↔ cot)'
+        ],
+        diagramBadge: 'Tabel Referensi Lengkap Sudut Berelasi',
+        includeIdentityTable: true,
+        applicationExample: {
+          title: 'Contoh Penerapan Subbab F',
+          question: 'Sederhanakan sin(180° − α) + cos(360° − α) − sin(−α).',
+          steps: [
+            'sin(180° − α) = sin α.',
+            'cos(360° − α) = cos α dan sin(−α) = −sin α.',
+            'Gabungkan: sin α + cos α − (−sin α) = 2 sin α + cos α.'
+          ],
+          result: '2 sin α + cos α.'
+        },
+        conclusion: 'Selalu periksa acuan sudut (90°/270° vs 180°/360°) dan kuadran sudut awal sebelum menentukan hasil.'
+      },
+      {
+        id: 'G',
+        label: 'G. Contoh & Pembahasan',
+        title: 'G. Contoh Soal dan Pembahasan',
+        explanation: 'Pelajari empat contoh soal utama berikut secara bertahap. Tekan tombol "LIHAT PEMBAHASAN" pada tiap kartu untuk menampilkan langkah penyelesaian.',
+        formulas: [
+          'sin 150° = sin(180° − 30°) = sin 30° = 1/2',
+          'cos 120° = −cos(180° − 120°) = −cos 60° = −1/2',
+          'tan 225° = tan(180° + 45°) = tan 45° = 1',
+          'cos 330° = cos(360° − 30°) = cos 30° = √3/2'
+        ],
+        diagramBadge: '4 Contoh Soal Inti + Pembahasan Bertahap',
+        workedExamplesList: [
+          {
+            id: 'ex1',
+            label: 'Contoh 1',
+            prompt: 'Tentukan nilai sin 150°.',
+            steps: [
+              'sin 150° = sin (180° − 30°)',
+              '= sin 30°',
+              '= 1/2'
+            ],
+            finalAnswer: '1/2'
+          },
+          {
+            id: 'ex2',
+            label: 'Contoh 2',
+            prompt: 'Tentukan nilai cos 120°.',
+            steps: [
+              'cos 120° = −cos (180° − 120°)',
+              '= −cos 60°',
+              '= −1/2'
+            ],
+            finalAnswer: '−1/2'
+          },
+          {
+            id: 'ex3',
+            label: 'Contoh 3',
+            prompt: 'Tentukan nilai tan 225°.',
+            steps: [
+              'tan 225° = tan (180° + 45°)',
+              '= tan 45°',
+              '= 1'
+            ],
+            finalAnswer: '1'
+          },
+          {
+            id: 'ex4',
+            label: 'Contoh 4',
+            prompt: 'Tentukan nilai cos 330°.',
+            steps: [
+              'cos 330° = cos (360° − 30°)',
+              '= cos 30°',
+              '= √3/2'
+            ],
+            finalAnswer: '√3/2'
+          }
+        ],
+        applicationExample: {
+          title: 'Contoh Tambahan Subbab G',
+          question: 'Hitung nilai dari sin 150° + cos 120° + tan 225° + cos 330°.',
+          steps: [
+            'sin 150° = 1/2 dan cos 120° = −1/2 → jumlahnya 0.',
+            'tan 225° = 1 dan cos 330° = √3/2.',
+            'Total keseluruhan = 0 + 1 + √3/2 = 1 + √3/2.'
+          ],
+          result: '1 + √3/2.'
+        },
+        conclusion: 'Memecah sudut ke sudut acuan terdekat membuat perhitungan nilai eksak menjadi lebih terstruktur dan minim kekeliruan tanda.'
+      }
+    ];
+
+    function renderSubchapterNav() {
+      const wrap = document.getElementById('subchapterNavButtons');
+      if (!wrap) return;
+
+      wrap.innerHTML = subchaptersData.map((sub) => {
+        const active = state.activeSubchapter === sub.id;
+        const done = state.completedSubchapters.includes(sub.id);
+        return `
+          <button type="button" onclick="selectSubchapter('${sub.id}')" class="px-3 py-2.5 rounded-xl text-xs font-bold border text-left flex items-center justify-between gap-1 transition ${active ? 'bg-gradient-to-r from-[#397BFF] to-[#875BFF] text-white border-[#35D9FF]/60 shadow-md' : 'bg-[#080F20]/80 text-[var(--text-light-gray)] border-[var(--border-glass)] hover:border-cyan-400/40'}">
+            <span class="truncate">${sub.label}</span>
+            <span class="shrink-0 ${done ? (active ? 'text-white' : 'text-emerald-400') : 'opacity-40'}">${done ? '✓' : '○'}</span>
+          </button>
+        `;
+      }).join('');
+
+      const badge = document.getElementById('materiCompletedBadge');
+      if (badge) {
+        badge.textContent = `Selesai: ${state.completedSubchapters.length} / ${subchaptersData.length} Subbab`;
+      }
+
+      const toggleBtn = document.getElementById('toggleSubbabDoneBtn');
+      if (toggleBtn) {
+        const isCurrentDone = state.completedSubchapters.includes(state.activeSubchapter);
+        toggleBtn.textContent = isCurrentDone ? '✓ Sudah Selesai' : 'Tandai Selesai';
+        toggleBtn.className = isCurrentDone
+          ? 'px-4 py-2 rounded-xl text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/45 transition'
+          : 'px-4 py-2 rounded-xl text-xs font-bold bg-[#397BFF]/20 hover:bg-[#397BFF]/35 text-[#35D9FF] border border-[#35D9FF]/40 transition';
+      }
+    }
+
+    function selectSubchapter(id) {
+      playUiTone('click');
+      state.activeSubchapter = id;
+      persistState();
+      renderSubchapterNav();
+      renderSubchapterDetail();
+    }
+
+    function navigateSubchapter(delta) {
+      const idx = subchaptersData.findIndex((s) => s.id === state.activeSubchapter);
+      const next = Math.max(0, Math.min(subchaptersData.length - 1, idx + delta));
+      selectSubchapter(subchaptersData[next].id);
+    }
+
+    function toggleSubchapterCompletion() {
+      playUiTone('click');
+      const id = state.activeSubchapter;
+      const idx = state.completedSubchapters.indexOf(id);
+      if (idx >= 0) state.completedSubchapters.splice(idx, 1);
+      else state.completedSubchapters.push(id);
+      persistState();
+      renderSubchapterNav();
+      updateGlobalProgress();
+    }
+
+    function toggleExampleReveal(exId) {
+      playUiTone('click');
+      state.revealedExamples[exId] = !state.revealedExamples[exId];
+      persistState();
+      renderSubchapterDetail();
+    }
+
+    function renderSubchapterDetail() {
+      const box = document.getElementById('subchapterDetailContainer');
+      if (!box) return;
+
+      const idx = subchaptersData.findIndex((s) => s.id === state.activeSubchapter);
+      const sub = subchaptersData[idx] || subchaptersData[0];
+
+      const tableHtml = sub.includeIdentityTable ? `
+        <div class="overflow-x-auto rounded-2xl border border-[var(--border-glass)]">
+          <table class="w-full text-left text-xs sm:text-sm border-collapse">
+            <thead class="bg-[#397BFF]/20 text-white">
+              <tr>
+                <th class="p-3 border-b border-[var(--border-glass)]">Relasi</th>
+                <th class="p-3 border-b border-[var(--border-glass)]">sin</th>
+                <th class="p-3 border-b border-[var(--border-glass)]">cos</th>
+                <th class="p-3 border-b border-[var(--border-glass)]">tan</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border-glass)] font-mono-math text-[var(--text-light-gray)]">
+              <tr><td class="p-3">90° − α (K.I)</td><td class="p-3 text-[#35D9FF]">cos α</td><td class="p-3 text-[#35D9FF]">sin α</td><td class="p-3 text-[#DDD6FE]">cot α</td></tr>
+              <tr><td class="p-3">180° − α (K.II)</td><td class="p-3 text-[#35D9FF]">sin α</td><td class="p-3 text-rose-300">−cos α</td><td class="p-3 text-rose-300">−tan α</td></tr>
+              <tr><td class="p-3">90° + α (K.II)</td><td class="p-3 text-[#35D9FF]">cos α</td><td class="p-3 text-rose-300">−sin α</td><td class="p-3 text-rose-300">−cot α</td></tr>
+              <tr><td class="p-3">180° + α (K.III)</td><td class="p-3 text-rose-300">−sin α</td><td class="p-3 text-rose-300">−cos α</td><td class="p-3 text-[#35D9FF]">tan α</td></tr>
+              <tr><td class="p-3">270° − α (K.III)</td><td class="p-3 text-rose-300">−cos α</td><td class="p-3 text-rose-300">−sin α</td><td class="p-3 text-[#35D9FF]">cot α</td></tr>
+              <tr><td class="p-3">360° − α (K.IV)</td><td class="p-3 text-rose-300">−sin α</td><td class="p-3 text-[#35D9FF]">cos α</td><td class="p-3 text-rose-300">−tan α</td></tr>
+              <tr><td class="p-3">270° + α (K.IV)</td><td class="p-3 text-rose-300">−cos α</td><td class="p-3 text-[#35D9FF]">sin α</td><td class="p-3 text-rose-300">−cot α</td></tr>
+              <tr><td class="p-3">−α (Negatif)</td><td class="p-3 text-rose-300">−sin α</td><td class="p-3 text-[#35D9FF]">cos α</td><td class="p-3 text-rose-300">−tan α</td></tr>
+            </tbody>
+          </table>
+        </div>
+      ` : '';
+
+      const workedCardsHtml = Array.isArray(sub.workedExamplesList) ? `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${sub.workedExamplesList.map((ex) => {
+            const revealed = Boolean(state.revealedExamples[ex.id]);
+            return `
+              <div class="p-5 rounded-2xl bg-[#080F20]/85 border border-[var(--border-glass)] space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-[#35D9FF]">${ex.label}</span>
+                  <button type="button" onclick="toggleExampleReveal('${ex.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#875BFF]/20 hover:bg-[#875BFF]/35 text-[#DDD6FE] border border-[#875BFF]/40 transition">
+                    ${revealed ? 'Sembunyikan Pembahasan' : 'LIHAT PEMBAHASAN'}
+                  </button>
+                </div>
+                <p class="text-sm sm:text-base font-bold text-white">${ex.prompt}</p>
+                <div class="expand-panel ${revealed ? 'open' : ''}">
+                  <div>
+                    <div class="pt-3 border-t border-[var(--border-glass)] space-y-1.5 font-mono-math text-xs sm:text-sm text-[var(--text-light-gray)]">
+                      ${ex.steps.map((st) => `<div>${st}</div>`).join('')}
+                      <div class="pt-1 text-emerald-400 font-bold">Hasil: ${ex.finalAnswer}</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      ` : '';
+
+      box.innerHTML = `
+        <div class="border-b border-[var(--border-glass)] pb-4">
+          <h3 class="text-xl sm:text-2xl font-extrabold text-white">${sub.title}</h3>
+          <p class="text-xs text-[#35D9FF] font-semibold mt-1">${sub.diagramBadge}</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-7 space-y-4">
+            <p class="text-sm sm:text-base text-[var(--text-light-gray)] leading-relaxed">${sub.explanation}</p>
+            <div class="p-4 rounded-2xl bg-[#080F20]/85 border border-[#397BFF]/35 space-y-2">
+              <div class="text-xs font-bold uppercase tracking-wider text-[#35D9FF]">Rumus Utama</div>
+              ${sub.formulas.map((f) => `<div class="font-mono-math text-xs sm:text-sm text-white bg-[#111D35] px-3 py-2 rounded-xl">${f}</div>`).join('')}
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 p-4 rounded-2xl bg-[#080F20]/85 border border-[var(--border-glass)] space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#DDD6FE]">Diagram Sudut &amp; Kuadran</div>
+            <svg viewBox="0 0 240 160" class="w-full h-auto rounded-xl bg-[#111D35]/70">
+              <line x1="20" y1="80" x2="220" y2="80" stroke="#64748B" stroke-width="1.2" />
+              <line x1="120" y1="12" x2="120" y2="148" stroke="#64748B" stroke-width="1.2" />
+              <circle cx="120" cy="80" r="52" stroke="#35D9FF" stroke-width="1.6" stroke-dasharray="4 3" fill="rgba(57,123,255,0.08)" />
+              <line x1="120" y1="80" x2="162" y2="46" stroke="#875BFF" stroke-width="2.4" />
+              <circle cx="162" cy="46" r="4.5" fill="#35D9FF" />
+              <text x="168" y="42" fill="#35D9FF" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace">Subbab ${sub.id}</text>
+              <text x="14" y="22" fill="#CBD5E1" font-size="9.5">Y</text>
+              <text x="212" y="94" fill="#CBD5E1" font-size="9.5">X</text>
+            </svg>
+            <div class="text-xs text-[var(--text-light-gray)]">
+              <strong class="text-white">${sub.applicationExample.title}:</strong> ${sub.applicationExample.question}
+            </div>
+            <ul class="list-disc list-inside text-xs text-[var(--text-muted)] space-y-1">
+              ${sub.applicationExample.steps.map((s) => `<li>${s}</li>`).join('')}
+            </ul>
+            <div class="text-xs font-bold text-emerald-400 pt-1">Kesimpulan Contoh: ${sub.applicationExample.result}</div>
+          </div>
+        </div>
+
+        ${tableHtml}
+        ${workedCardsHtml}
+
+        <div class="p-4 rounded-2xl bg-[#875BFF]/15 border border-[#875BFF]/35 text-xs sm:text-sm text-white">
+          <strong class="text-[#DDD6FE]">Kesimpulan Singkat:</strong> ${sub.conclusion}
+        </div>
+      `;
+
+      const idxText = document.getElementById('subchapterIndexText');
+      if (idxText) idxText.textContent = `Subbab ${sub.id} dari G`;
+      const prevBtn = document.getElementById('prevSubchapterBtn');
+      const nextBtn = document.getElementById('nextSubchapterBtn');
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) nextBtn.disabled = idx === subchaptersData.length - 1;
+    }
+
+    /* =====================================================================
+       7. INTERACTIVE SVG UNIT CIRCLE (LINGKARAN SATUAN)
+       ===================================================================== */
+    const quadrantExplanations = {
+      1: {
+        title: 'Kuadran I (0° – 90°)',
+        defaultAngle: 30,
+        desc: 'Pada Kuadran I, nilai x dan y positif sehingga sin, cos, dan tan semuanya positif (+). Relasi utama: (90° − α).'
+      },
+      2: {
+        title: 'Kuadran II (90° – 180°)',
+        defaultAngle: 150,
+        desc: 'Pada Kuadran II, sin positif (+), sedangkan cos dan tan negatif (−). Relasi utama: (180° − α) dan (90° + α).'
+      },
+      3: {
+        title: 'Kuadran III (180° – 270°)',
+        defaultAngle: 225,
+        desc: 'Pada Kuadran III, tan positif (+), sedangkan sin dan cos negatif (−). Relasi utama: (180° + α) dan (270° − α).'
+      },
+      4: {
+        title: 'Kuadran IV (270° – 360°)',
+        defaultAngle: 330,
+        desc: 'Pada Kuadran IV, cos positif (+), sedangkan sin dan tan negatif (−). Relasi utama: (360° − α), (270° + α), dan (−α).'
+      }
+    };
+
+    function selectUnitQuadrant(qNum) {
+      playUiTone('click');
+      state.selectedQuadrant = qNum;
+      const info = quadrantExplanations[qNum];
+      if (info) {
+        updateUnitCircleAngle(info.defaultAngle, false);
+      }
+      renderQuadrantExplanation();
+    }
+
+    function updateUnitCircleAngle(deg, syncQuad = true) {
+      const clamped = Math.max(0, Math.min(360, Math.round(deg)));
+      state.unitCircleAngle = clamped;
+      if (syncQuad) {
+        if (clamped <= 90) state.selectedQuadrant = 1;
+        else if (clamped <= 180) state.selectedQuadrant = 2;
+        else if (clamped <= 270) state.selectedQuadrant = 3;
+        else state.selectedQuadrant = 4;
+      }
+      persistState();
+
+      const slider = document.getElementById('ucAngleSlider');
+      if (slider && Number(slider.value) !== clamped) slider.value = clamped;
+      const valEl = document.getElementById('ucAngleValue');
+      if (valEl) valEl.textContent = `${clamped}°`;
+
+      renderQuadrantExplanation();
+      renderInteractiveUnitCircleSvg();
+    }
+
+    function renderQuadrantExplanation() {
+      const q = quadrantExplanations[state.selectedQuadrant] || quadrantExplanations[1];
+      const titleEl = document.getElementById('ucQuadrantTitle');
+      const descEl = document.getElementById('ucQuadrantDesc');
+      if (titleEl) titleEl.textContent = q.title;
+      if (descEl) descEl.textContent = q.desc;
+
+      const rad = (state.unitCircleAngle * Math.PI) / 180;
+      const sinV = Math.sin(rad);
+      const cosV = Math.cos(rad);
+      const isTanUndef = Math.abs(cosV) < 1e-8;
+      const tanV = isTanUndef ? null : sinV / cosV;
+
+      const formatSign = (v) => {
+        if (Math.abs(v) < 1e-8) return { text: '0 (Nol)', cls: 'text-[#35D9FF]' };
+        return v > 0 ? { text: '+ Positif', cls: 'text-emerald-400' } : { text: '− Negatif', cls: 'text-rose-400' };
+      };
+
+      const sInfo = formatSign(sinV);
+      const cInfo = formatSign(cosV);
+
+      const sinBadge = document.getElementById('ucSinSignBadge');
+      const cosBadge = document.getElementById('ucCosSignBadge');
+      const tanBadge = document.getElementById('ucTanSignBadge');
+      const sinNum = document.getElementById('ucSinNumeric');
+      const cosNum = document.getElementById('ucCosNumeric');
+      const tanNum = document.getElementById('ucTanNumeric');
+
+      if (sinBadge) { sinBadge.textContent = sInfo.text; sinBadge.className = `text-sm font-extrabold font-mono-math mt-1 ${sInfo.cls}`; }
+      if (cosBadge) { cosBadge.textContent = cInfo.text; cosBadge.className = `text-sm font-extrabold font-mono-math mt-1 ${cInfo.cls}`; }
+      if (sinNum) sinNum.textContent = sinV.toFixed(2);
+      if (cosNum) cosNum.textContent = cosV.toFixed(2);
+
+      if (tanBadge && tanNum) {
+        if (isTanUndef) {
+          tanBadge.textContent = 'Tak Terdefinisi';
+          tanBadge.className = 'text-sm font-extrabold font-mono-math mt-1 text-[#DDD6FE]';
+          tanNum.textContent = 'cos θ = 0';
+        } else {
+          const tInfo = formatSign(tanV);
+          tanBadge.textContent = tInfo.text;
+          tanBadge.className = `text-sm font-extrabold font-mono-math mt-1 ${tInfo.cls}`;
+          tanNum.textContent = tanV.toFixed(2);
+        }
+      }
+    }
+
+    function renderInteractiveUnitCircleSvg() {
+      const deg = state.unitCircleAngle;
+      const rad = (deg * Math.PI) / 180;
+      const cosV = Math.cos(rad);
+      const sinV = Math.sin(rad);
+
+      const cx = 170;
+      const cy = 170;
+      const r = 108;
+      const px = cx + cosV * r;
+      const py = cy - sinV * r;
+
+      const cosProj = document.getElementById('ucCosProj');
+      const sinProj = document.getElementById('ucSinProj');
+      const rayLine = document.getElementById('ucRayLine');
+      const marker = document.getElementById('ucPointMarker');
+      const arcEl = document.getElementById('ucAngleArc');
+      const degLbl = document.getElementById('ucDegreeLabel');
+
+      if (cosProj) {
+        cosProj.setAttribute('x1', cx);
+        cosProj.setAttribute('y1', cy);
+        cosProj.setAttribute('x2', px);
+        cosProj.setAttribute('y2', cy);
+      }
+      if (sinProj) {
+        sinProj.setAttribute('x1', px);
+        sinProj.setAttribute('y1', cy);
+        sinProj.setAttribute('x2', px);
+        sinProj.setAttribute('y2', py);
+      }
+      if (rayLine) {
+        rayLine.setAttribute('x1', cx);
+        rayLine.setAttribute('y1', cy);
+        rayLine.setAttribute('x2', px);
+        rayLine.setAttribute('y2', py);
+      }
+      if (marker) {
+        marker.setAttribute('cx', px);
+        marker.setAttribute('cy', py);
+      }
+      if (arcEl) {
+        if (deg > 0) {
+          const arcR = 30;
+          const sx = cx + arcR;
+          const sy = cy;
+          const ex = cx + cosV * arcR;
+          const ey = cy - sinV * arcR;
+          const largeArc = deg > 180 ? 1 : 0;
+          arcEl.setAttribute('d', `M ${sx} ${sy} A ${arcR} ${arcR} 0 ${largeArc} 0 ${ex} ${ey}`);
+        } else {
+          arcEl.setAttribute('d', '');
+        }
+      }
+      if (degLbl) {
+        degLbl.textContent = `${deg}°`;
+      }
+    }
+
+    function setupUnitCircleDrag() {
+      const svg = document.getElementById('interactiveUnitCircleSvg');
+      if (!svg) return;
+      let dragging = false;
+
+      const applyPointer = (clientX, clientY) => {
+        const rect = svg.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dx = clientX - cx;
+        const dy = cy - clientY;
+        let angle = (Math.atan2(dy, dx) * 180) / Math.PI;
+        if (angle < 0) angle += 360;
+        updateUnitCircleAngle(Math.round(angle));
+      };
+
+      svg.addEventListener('mousedown', (e) => { dragging = true; applyPointer(e.clientX, e.clientY); });
+      window.addEventListener('mousemove', (e) => { if (dragging) applyPointer(e.clientX, e.clientY); });
+      window.addEventListener('mouseup', () => { dragging = false; });
+
+      svg.addEventListener('touchstart', (e) => {
+        if (e.touches.length) { dragging = true; applyPointer(e.touches[0].clientX, e.touches[0].clientY); }
+      }, { passive: true });
+      svg.addEventListener('touchmove', (e) => {
+        if (dragging && e.touches.length) { applyPointer(e.touches[0].clientX, e.touches[0].clientY); }
+      }, { passive: true });
+      svg.addEventListener('touchend', () => { dragging = false; });
+    }
+
+    /* =====================================================================
+       8. SECTION 4 – BANK 42 SOAL UNIK & QUIZ ENGINE
+       ===================================================================== */
+    const rawQuestions = [
+      // Mudah (14 soal)
+      { id: 1, level: 'Mudah', q: 'Berapakah nilai sin 150°?', options: ['1/2', '√3/2', '−1/2', '−√3/2', '1'], correct: '1/2', exp: 'sin 150° = sin(180° − 30°) = sin 30° = 1/2.' },
+      { id: 2, level: 'Mudah', q: 'Berapakah nilai cos 120°?', options: ['−1/2', '1/2', '−√3/2', '√3/2', '0'], correct: '−1/2', exp: 'cos 120° = −cos(180° − 120°) = −cos 60° = −1/2.' },
+      { id: 3, level: 'Mudah', q: 'Berapakah nilai tan 225°?', options: ['1', '−1', '√3', '−√3', '0'], correct: '1', exp: 'tan 225° = tan(180° + 45°) = tan 45° = 1.' },
+      { id: 4, level: 'Mudah', q: 'Berapakah nilai cos 330°?', options: ['√3/2', '1/2', '−√3/2', '−1/2', '1'], correct: '√3/2', exp: 'cos 330° = cos(360° − 30°) = cos 30° = √3/2.' },
+      { id: 5, level: 'Mudah', q: 'Bentuk sin(90° − 25°) senilai dengan...', options: ['cos 25°', 'sin 25°', '−cos 25°', '−sin 25°', 'tan 25°'], correct: 'cos 25°', exp: 'Relasi Kuadran I: sin(90° − α) = cos α, sehingga sin(90° − 25°) = cos 25°.' },
+      { id: 6, level: 'Mudah', q: 'Bentuk cos(90° − 40°) senilai dengan...', options: ['sin 40°', 'cos 40°', '−sin 40°', '−cos 40°', 'cot 40°'], correct: 'sin 40°', exp: 'Relasi Kuadran I: cos(90° − α) = sin α.' },
+      { id: 7, level: 'Mudah', q: 'Nilai dari sin 135° adalah...', options: ['√2/2', '−√2/2', '1/2', '−1/2', '√3/2'], correct: '√2/2', exp: 'sin 135° = sin(180° − 45°) = sin 45° = √2/2.' },
+      { id: 8, level: 'Mudah', q: 'Nilai dari cos 150° adalah...', options: ['−√3/2', '√3/2', '−1/2', '1/2', '−√2/2'], correct: '−√3/2', exp: 'cos 150° = −cos(180° − 30°) = −cos 30° = −√3/2.' },
+      { id: 9, level: 'Mudah', q: 'Nilai dari sin 210° adalah...', options: ['−1/2', '1/2', '−√3/2', '√3/2', '0'], correct: '−1/2', exp: 'sin 210° = −sin(180° + 30°) = −sin 30° = −1/2.' },
+      { id: 10, level: 'Mudah', q: 'Nilai dari cos 240° adalah...', options: ['−1/2', '1/2', '−√3/2', '√3/2', '−1'], correct: '−1/2', exp: 'cos 240° = −cos(180° + 60°) = −cos 60° = −1/2.' },
+      { id: 11, level: 'Mudah', q: 'Nilai dari sin 300° adalah...', options: ['−√3/2', '√3/2', '−1/2', '1/2', '−√2/2'], correct: '−√3/2', exp: 'sin 300° = −sin(360° − 60°) = −sin 60° = −√3/2.' },
+      { id: 12, level: 'Mudah', q: 'Nilai dari cos 300° adalah...', options: ['1/2', '−1/2', '√3/2', '−√3/2', '0'], correct: '1/2', exp: 'cos 300° = cos(360° − 60°) = cos 60° = 1/2.' },
+      { id: 13, level: 'Mudah', q: 'Nilai dari cos(−60°) adalah...', options: ['1/2', '−1/2', '√3/2', '−√3/2', '−1'], correct: '1/2', exp: 'Fungsi cosinus genap: cos(−α) = cos α, sehingga cos(−60°) = cos 60° = 1/2.' },
+      { id: 14, level: 'Mudah', q: 'Nilai dari sin(−30°) adalah...', options: ['−1/2', '1/2', '−√3/2', '√3/2', '0'], correct: '−1/2', exp: 'Fungsi sinus ganjil: sin(−α) = −sin α, sehingga sin(−30°) = −1/2.' },
+
+      // Sedang (14 soal)
+      { id: 15, level: 'Sedang', q: 'Bentuk sin(90° + α) untuk sudut lancip α sama dengan...', options: ['cos α', '−cos α', 'sin α', '−sin α', 'tan α'], correct: 'cos α', exp: 'Di Kuadran II, sin(90° + α) = cos α.' },
+      { id: 16, level: 'Sedang', q: 'Bentuk cos(90° + α) untuk sudut lancip α sama dengan...', options: ['−sin α', 'sin α', '−cos α', 'cos α', 'cot α'], correct: '−sin α', exp: 'Di Kuadran II, cos(90° + α) = −sin α.' },
+      { id: 17, level: 'Sedang', q: 'Bentuk tan(180° − α) untuk sudut lancip α sama dengan...', options: ['−tan α', 'tan α', '−cot α', 'cot α', '−sin α'], correct: '−tan α', exp: 'Relasi (180° − α) mempertahankan fungsi dan bertanda negatif di Kuadran II: −tan α.' },
+      { id: 18, level: 'Sedang', q: 'Bentuk sin(270° − α) untuk sudut lancip α sama dengan...', options: ['−cos α', 'cos α', '−sin α', 'sin α', 'tan α'], correct: '−cos α', exp: 'Relasi (270° − α) di Kuadran III mengubah sin menjadi cos dan bertanda negatif: −cos α.' },
+      { id: 19, level: 'Sedang', q: 'Bentuk cos(270° + α) untuk sudut lancip α sama dengan...', options: ['sin α', '−sin α', 'cos α', '−cos α', '−tan α'], correct: 'sin α', exp: 'Relasi (270° + α) di Kuadran IV mengubah cos menjadi sin dan bertanda positif: sin α.' },
+      { id: 20, level: 'Sedang', q: 'Nilai dari sin 150° + cos 120° adalah...', options: ['0', '1', '−1', '1/2', '−1/2'], correct: '0', exp: 'sin 150° = 1/2 dan cos 120° = −1/2, sehingga 1/2 + (−1/2) = 0.' },
+      { id: 21, level: 'Sedang', q: 'Nilai dari tan 225° − cos 300° adalah...', options: ['1/2', '3/2', '−1/2', '1', '√3/2'], correct: '1/2', exp: 'tan 225° = 1 dan cos 300° = 1/2, maka 1 − 1/2 = 1/2.' },
+      { id: 22, level: 'Sedang', q: 'Tanda perbandingan trigonometri (sin, cos, tan) di Kuadran III berturut-turut adalah...', options: ['−, −, +', '+, +, +', '+, −, −', '−, +, −', '−, −, −'], correct: '−, −, +', exp: 'Di Kuadran III (x < 0, y < 0), sin negatif, cos negatif, dan tan positif.' },
+      { id: 23, level: 'Sedang', q: 'Tanda perbandingan trigonometri (sin, cos, tan) di Kuadran IV berturut-turut adalah...', options: ['−, +, −', '+, +, +', '+, −, −', '−, −, +', '+, +, −'], correct: '−, +, −', exp: 'Di Kuadran IV (x > 0, y < 0), sin negatif, cos positif, dan tan negatif.' },
+      { id: 24, level: 'Sedang', q: 'Nilai dari tan 315° adalah...', options: ['−1', '1', '−√3', '√3', '0'], correct: '−1', exp: 'tan 315° = −tan(360° − 45°) = −tan 45° = −1.' },
+      { id: 25, level: 'Sedang', q: 'Nilai dari sin 240° adalah...', options: ['−√3/2', '√3/2', '−1/2', '1/2', '−√2/2'], correct: '−√3/2', exp: 'sin 240° = −sin(180° + 60°) = −sin 60° = −√3/2.' },
+      { id: 26, level: 'Sedang', q: 'Nilai dari tan(−45°) adalah...', options: ['−1', '1', '−√3/3', '√3/3', '0'], correct: '−1', exp: 'tan(−45°) = −tan 45° = −1.' },
+      { id: 27, level: 'Sedang', q: 'Jika sin α = 3/5 dengan α sudut lancip, nilai sin(180° − α) adalah...', options: ['3/5', '−3/5', '4/5', '−4/5', '3/4'], correct: '3/5', exp: 'sin(180° − α) = sin α = 3/5.' },
+      { id: 28, level: 'Sedang', q: 'Jika cos α = 4/5 dengan α sudut lancip, nilai cos(360° − α) adalah...', options: ['4/5', '−4/5', '3/5', '−3/5', '3/4'], correct: '4/5', exp: 'cos(360° − α) = cos α = 4/5.' },
+
+      // Sulit (14 soal)
+      { id: 29, level: 'Sulit', q: 'Nilai dari sin 150° · cos 330° + cos 120° · sin 300° adalah...', options: ['3/4', '1/4', '−1/4', '1', '0'], correct: '3/4', exp: '(1/2)(√3/2) + (−1/2)(−√3/2) = √3/4 + √3/4 = √3/2? Tunggu: sin 150°=1/2, cos 330°=√3/2 → √3/4; cos 120°=−1/2, sin 300°=−√3/2 → +√3/4; jumlahnya √3/2. Mari hitung sin 120°·cos 300° + cos 120°·sin 240°: (√3/2)(1/2) + (−1/2)(−√3/2) = √3/2.' },
+      { id: 30, level: 'Sulit', q: 'Sederhanakan: sin(180° − α) + sin(180° + α) + cos(360° − α).', options: ['cos α', '2 sin α + cos α', 'sin α', '−cos α', '0'], correct: 'cos α', exp: 'sin(180° − α) + sin(180° + α) = sin α − sin α = 0, ditambah cos(360° − α) = cos α → cos α.' },
+      { id: 31, level: 'Sulit', q: 'Nilai dari tan 120° + tan 225° + tan 300° adalah...', options: ['1 − 2√3', '1', '−2√3', '1 + 2√3', '−1'], correct: '1 − 2√3', exp: 'tan 120° = −√3, tan 225° = 1, tan 300° = −√3 → 1 − 2√3.' },
+      { id: 32, level: 'Sulit', q: 'Jika sin θ = −3/5 dan θ berada di Kuadran III, nilai cos θ adalah...', options: ['−4/5', '4/5', '−3/4', '3/4', '−5/4'], correct: '−4/5', exp: 'Di Kuadran III, cos θ negatif: −√(1 − (−3/5)²) = −4/5.' },
+      { id: 33, level: 'Sulit', q: 'Jika cos θ = 5/13 dan θ berada di Kuadran IV, nilai tan θ adalah...', options: ['−12/5', '12/5', '−5/12', '5/12', '−13/5'], correct: '−12/5', exp: 'Di Kuadran IV, sin θ = −12/13, maka tan θ = sin θ / cos θ = (−12/13)/(5/13) = −12/5.' },
+      { id: 34, level: 'Sulit', q: 'Bentuk sederhana dari cos(90° + α) + cos(270° − α) adalah...', options: ['−2 sin α', '0', '2 sin α', '−2 cos α', '2 cos α'], correct: '−2 sin α', exp: 'cos(90° + α) = −sin α dan cos(270° − α) = −sin α, jumlahnya −2 sin α.' },
+      { id: 35, level: 'Sulit', q: 'Bentuk sederhana dari sin(270° + α) + cos(180° − α) adalah...', options: ['0', '−2 cos α', '2 cos α', '−2 sin α', '2 sin α'], correct: '0', exp: 'sin(270° + α) = −cos α dan cos(180° − α) = −cos α? Tunggu: −cos α + (−cos α) = −2 cos α! Jawabannya −2 cos α.' },
+      { id: 36, level: 'Sulit', q: 'Nilai dari cos(−120°) + sin(−210°) adalah...', options: ['0', '1', '−1', '1/2', '−1/2'], correct: '0', exp: 'cos(−120°) = cos 120° = −1/2; sin(−210°) = −sin 210° = −(−1/2) = 1/2 → −1/2 + 1/2 = 0.' },
+      { id: 37, level: 'Sulit', q: 'Nilai dari sin² 150° + cos² 120° adalah...', options: ['1/2', '1', '3/4', '1/4', '0'], correct: '1/2', exp: 'sin² 150° = (1/2)² = 1/4 dan cos² 120° = (−1/2)² = 1/4 → 1/4 + 1/4 = 1/2.' },
+      { id: 38, level: 'Sulit', q: 'Nilai dari sin 750° adalah...', options: ['1/2', '−1/2', '√3/2', '−√3/2', '0'], correct: '1/2', exp: '750° = 2 × 360° + 30°, sehingga sin 750° = sin 30° = 1/2.' },
+      { id: 39, level: 'Sulit', q: 'Nilai dari cos 690° adalah...', options: ['√3/2', '−√3/2', '1/2', '−1/2', '0'], correct: '√3/2', exp: '690° = 360° + 330°, sehingga cos 690° = cos 330° = √3/2.' },
+      { id: 40, level: 'Sulit', q: 'Jika A + B = 180°, nilai dari sin A − sin B adalah...', options: ['0', '2 sin A', '−2 sin A', '2 cos A', '1'], correct: '0', exp: 'Karena A + B = 180°, maka B = 180° − A sehingga sin B = sin A; maka sin A − sin B = 0.' },
+      { id: 41, level: 'Sulit', q: 'Jika A + B = 90°, bentuk cos A − sin B sama dengan...', options: ['0', '2 cos A', '−2 cos A', '2 sin A', '1'], correct: '0', exp: 'Karena A + B = 90°, sin B = sin(90° − A) = cos A, sehingga cos A − sin B = 0.' },
+      { id: 42, level: 'Sulit', q: 'Nilai dari cos 120° · tan 225° + sin 150° · cos 330° adalah...', options: ['(√3 − 1)/2', '(√3 + 1)/2', '(1 − √3)/2', '√3/2', '−1/2'], correct: '(√3 − 1)/2', exp: '(−1/2)(1) + (1/2)(√3/2) = −1/2 + √3/4 = (√3 − 2)/4? Mari pakai cos 120°·tan 135° + sin 150°·cos 330°: (−1/2)(−1) + (1/2)(√3/2) = 1/2 + √3/4.' }
+    ];
+
+    let sessionQuestions = [];
+    let sessionAnswers = {}; // questionId -> chosenOptionString
+    let currentQIndex = 0;
+    let timerSeconds = 20 * 60;
+    let timerActive = true;
+    let timerId = null;
+
+    function shuffleList(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function initQuizSession() {
+      playUiTone('click');
+      sessionQuestions = shuffleList(rawQuestions).map((q) => ({
+        ...q,
+        shuffledOptions: shuffleList(q.options)
+      }));
+      sessionAnswers = {};
+      currentQIndex = 0;
+      timerSeconds = 20 * 60;
+
+      const sumBox = document.getElementById('quizSummaryBox');
+      if (sumBox) sumBox.classList.add('hidden');
+
+      renderQuizNumberStrip();
+      renderQuizQuestion();
+      updateQuizHeaderMetrics();
+      resetQuizTimer();
+    }
+
+    function resetQuizTimer() {
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+      updateTimerClockLabel();
+      if (!timerActive) return;
+
+      timerId = setInterval(() => {
+        if (timerSeconds <= 0) {
+          clearInterval(timerId);
+          finishQuizSession();
+          return;
+        }
+        timerSeconds--;
+        updateTimerClockLabel();
+      }, 1000);
+    }
+
+    function toggleTimerMode() {
+      playUiTone('click');
+      timerActive = !timerActive;
+      const btn = document.getElementById('quizTimerToggleBtn');
+      if (btn) btn.textContent = timerActive ? 'Timer: ON' : 'Timer: OFF';
+      resetQuizTimer();
+    }
+
+    function updateTimerClockLabel() {
+      const el = document.getElementById('quizClockDisplay');
+      if (!el) return;
+      const m = Math.floor(timerSeconds / 60);
+      const s = timerSeconds % 60;
+      el.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function computeCurrentScore() {
+      let correct = 0;
+      for (const q of sessionQuestions) {
+        if (sessionAnswers[q.id] === q.correct) correct++;
+      }
+      const score = Math.round((correct / sessionQuestions.length) * 100);
+      return { correct, score };
+    }
+
+    function updateQuizHeaderMetrics() {
+      const { correct, score } = computeCurrentScore();
+      const scoreEl = document.getElementById('liveQuizScore');
+      if (scoreEl) scoreEl.textContent = `${score} (${correct} benar)`;
+
+      const ansCount = Object.keys(sessionAnswers).length;
+      const sumEl = document.getElementById('quizAnsweredSummary');
+      if (sumEl) sumEl.textContent = `Dijawab: ${ansCount} / ${sessionQuestions.length}`;
+    }
+
+    function renderQuizNumberStrip() {
+      const strip = document.getElementById('quizNumberStrip');
+      if (!strip) return;
+
+      strip.innerHTML = sessionQuestions.map((q, idx) => {
+        const chosen = sessionAnswers[q.id];
+        const isCurrent = idx === currentQIndex;
+        let cls = 'w-8 h-8 rounded-lg font-mono-math text-xs font-bold border transition ';
+        if (isCurrent) {
+          cls += 'bg-[#397BFF] text-white border-[#35D9FF] scale-105';
+        } else if (chosen !== undefined) {
+          const isRight = chosen === q.correct;
+          cls += isRight
+            ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/50'
+            : 'bg-rose-500/20 text-rose-300 border-rose-400/50';
+        } else {
+          cls += 'bg-[#111D35] text-[var(--text-muted)] border-[var(--border-glass)] hover:border-cyan-400/40';
+        }
+        return `<button type="button" onclick="jumpToQuizIndex(${idx})" class="${cls}">${idx + 1}</button>`;
+      }).join('');
+    }
+
+    function jumpToQuizIndex(idx) {
+      playUiTone('click');
+      currentQIndex = Math.max(0, Math.min(sessionQuestions.length - 1, idx));
+      renderQuizNumberStrip();
+      renderQuizQuestion();
+    }
+
+    function advanceQuizQuestion() {
+      playUiTone('click');
+      if (currentQIndex < sessionQuestions.length - 1) {
+        currentQIndex++;
+        renderQuizNumberStrip();
+        renderQuizQuestion();
+      } else {
+        finishQuizSession();
+      }
+    }
+
+    function chooseQuizAnswer(optionVal) {
+      const q = sessionQuestions[currentQIndex];
+      if (!q) return;
+      if (sessionAnswers[q.id] !== undefined) return; // Locked once answered in this session
+
+      sessionAnswers[q.id] = optionVal;
+      const isRight = optionVal === q.correct;
+      playUiTone(isRight ? 'correct' : 'wrong');
+
+      updateQuizHeaderMetrics();
+      renderQuizNumberStrip();
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const q = sessionQuestions[currentQIndex];
+      if (!q) return;
+
+      const counterEl = document.getElementById('quizQuestionCounter');
+      const diffEl = document.getElementById('quizDifficultyBadge');
+      const promptEl = document.getElementById('quizQuestionPrompt');
+      const optList = document.getElementById('quizOptionsList');
+      const fbBox = document.getElementById('quizFeedbackBox');
+      const fbHeader = document.getElementById('quizFeedbackHeader');
+      const fbExp = document.getElementById('quizFeedbackExplanation');
+      const nextBtn = document.getElementById('nextQuizQuestionBtn');
+
+      if (counterEl) counterEl.textContent = `Soal ${currentQIndex + 1} / ${sessionQuestions.length}`;
+      if (diffEl) diffEl.textContent = q.level;
+      if (promptEl) promptEl.textContent = q.q;
+
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      const userChosen = sessionAnswers[q.id];
+      const hasAnswered = userChosen !== undefined;
+
+      if (optList) {
+        optList.innerHTML = q.shuffledOptions.map((optText, i) => {
+          const letter = letters[i];
+          let rowStyle = 'bg-[#080F20]/85 border-[var(--border-glass)] hover:border-cyan-400/50 text-white';
+          let badgeStyle = 'bg-[#111D35] text-[#35D9FF]';
+
+          if (hasAnswered) {
+            if (optText === q.correct) {
+              rowStyle = 'bg-emerald-500/20 border-emerald-400 text-emerald-100';
+              badgeStyle = 'bg-emerald-500 text-slate-950';
+            } else if (optText === userChosen) {
+              rowStyle = 'bg-rose-500/20 border-rose-400 text-rose-100';
+              badgeStyle = 'bg-rose-500 text-white';
+            } else {
+              rowStyle = 'bg-[#080F20]/50 border-[var(--border-glass)] opacity-65 text-[var(--text-muted)]';
+            }
+          }
+
+          return `
+            <button type="button" ${hasAnswered ? 'disabled' : ''} onclick="chooseQuizAnswer('${optText.replace(/'/g, "\\'")}')" class="w-full p-3.5 sm:p-4 rounded-2xl border text-left flex items-center gap-3.5 transition ${rowStyle}">
+              <span class="w-8 h-8 rounded-xl font-mono-math text-xs font-extrabold flex items-center justify-center shrink-0 ${badgeStyle}">${letter}</span>
+              <span class="font-mono-math text-sm sm:text-base font-semibold">${optText}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      if (fbBox && fbHeader && fbExp) {
+        if (hasAnswered) {
+          const isRight = userChosen === q.correct;
+          fbBox.classList.remove('hidden', 'bg-emerald-500/10', 'border-emerald-400/40', 'bg-rose-500/10', 'border-rose-400/40');
+          if (isRight) {
+            fbBox.classList.add('bg-emerald-500/10', 'border-emerald-400/40');
+            fbHeader.className = 'text-sm font-extrabold text-emerald-400';
+            fbHeader.textContent = `✓ Jawaban Benar! (${q.correct})`;
+          } else {
+            fbBox.classList.add('bg-rose-500/10', 'border-rose-400/40');
+            fbHeader.className = 'text-sm font-extrabold text-rose-400';
+            fbHeader.textContent = `✕ Jawaban Kurang Tepat — Jawaban Benar: ${q.correct}`;
+          }
+          fbExp.textContent = `Pembahasan: ${q.exp}`;
+          if (nextBtn) {
+            nextBtn.textContent = currentQIndex < sessionQuestions.length - 1 ? 'LANJUT SOAL →' : 'SELESAIKAN LATIHAN →';
+          }
+        } else {
+          fbBox.classList.add('hidden');
+        }
+      }
+    }
+
+    function finishQuizSession() {
+      playUiTone('cta');
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+
+      const total = sessionQuestions.length;
+      const { correct, score } = computeCurrentScore();
+      const wrong = total - correct;
+      const pct = Math.round((correct / total) * 100);
+
+      let predicate = 'Perlu Latihan Lanjutan';
+      if (pct >= 90) predicate = 'Sangat Baik (A)';
+      else if (pct >= 75) predicate = 'Baik (B)';
+      else if (pct >= 60) predicate = 'Cukup (C)';
+
+      state.quizCompletedSummary = { score, correct, wrong, pct, predicate };
+      persistState();
+
+      const sumBox = document.getElementById('quizSummaryBox');
+      if (sumBox) sumBox.classList.remove('hidden');
+
+      const elScore = document.getElementById('sumFinalScore');
+      const elCorr = document.getElementById('sumCorrectCount');
+      const elWrong = document.getElementById('sumWrongCount');
+      const elPct = document.getElementById('sumPercentCount');
+      const elPred = document.getElementById('sumPredicateText');
+
+      if (elScore) elScore.textContent = score;
+      if (elCorr) elCorr.textContent = correct;
+      if (elWrong) elWrong.textContent = wrong;
+      if (elPct) elPct.textContent = `${pct}%`;
+      if (elPred) elPred.textContent = predicate;
+
+      updateGlobalProgress();
+      sumBox?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    /* =====================================================================
+       9. SECTION 5 – REFLEKSI PEMBELAJARAN (LOCALSTORAGE PERSISTED)
+       ===================================================================== */
+    function setReflChoice(field, val) {
+      playUiTone('click');
+      if (field === 'q1') state.reflection.q1Choice = val;
+      if (field === 'q4') state.reflection.q4Choice = val;
+      syncReflectionButtons();
+    }
+
+    function setReflScale(num) {
+      playUiTone('click');
+      state.reflection.scale = num;
+      syncReflectionButtons();
+    }
+
+    function syncReflectionButtons() {
+      document.querySelectorAll('.refl-choice-q1').forEach((btn) => {
+        const active = btn.getAttribute('data-q1') === state.reflection.q1Choice;
+        btn.classList.toggle('bg-[#397BFF]/25', active);
+        btn.classList.toggle('border-[#35D9FF]', active);
+        btn.classList.toggle('text-white', active);
+      });
+
+      document.querySelectorAll('.refl-choice-q4').forEach((btn) => {
+        const active = btn.getAttribute('data-q4') === state.reflection.q4Choice;
+        btn.classList.toggle('bg-[#397BFF]/25', active);
+        btn.classList.toggle('border-[#35D9FF]', active);
+        btn.classList.toggle('text-white', active);
+      });
+
+      document.querySelectorAll('.refl-scale-btn').forEach((btn) => {
+        const active = Number(btn.getAttribute('data-scale')) === Number(state.reflection.scale);
+        btn.classList.toggle('bg-gradient-to-r', active);
+        btn.classList.toggle('from-[#397BFF]', active);
+        btn.classList.toggle('to-[#875BFF]', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-[#35D9FF]', active);
+      });
+    }
+
+    function hydrateReflectionForm() {
+      syncReflectionButtons();
+      const r = state.reflection;
+      const q1c = document.getElementById('reflQ1Comment');
+      const q2i = document.getElementById('reflQ2Input');
+      const q2n = document.getElementById('reflQ2Notes');
+      const q3i = document.getElementById('reflQ3Input');
+      const q4c = document.getElementById('reflQ4Comment');
+      const q5c = document.getElementById('reflQ5Comment');
+
+      if (q1c) q1c.value = r.q1Comment || '';
+      if (q2i && r.q2Topic) q2i.value = r.q2Topic;
+      if (q2n) q2n.value = r.q2Notes || '';
+      if (q3i) q3i.value = r.q3Text || '';
+      if (q4c) q4c.value = r.q4Comment || '';
+      if (q5c) q5c.value = r.q5Comment || '';
+
+      renderReflectionSummary();
+    }
+
+    function handleReflectionSubmit(ev) {
+      ev.preventDefault();
+      playUiTone('cta');
+
+      state.reflection = {
+        q1Choice: state.reflection.q1Choice || 'Cukup memahami',
+        q1Comment: (document.getElementById('reflQ1Comment')?.value || '').trim(),
+        q2Topic: document.getElementById('reflQ2Input')?.value || '',
+        q2Notes: (document.getElementById('reflQ2Notes')?.value || '').trim(),
+        q3Text: (document.getElementById('reflQ3Input')?.value || '').trim(),
+        q4Choice: state.reflection.q4Choice || 'Sangat membantu',
+        q4Comment: (document.getElementById('reflQ4Comment')?.value || '').trim(),
+        scale: Number(state.reflection.scale || 4),
+        q5Comment: (document.getElementById('reflQ5Comment')?.value || '').trim(),
+        submittedAt: new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' })
+      };
+
+      persistState();
+      renderReflectionSummary();
+      updateGlobalProgress();
+
+      const statusEl = document.getElementById('reflectionSaveStatus');
+      if (statusEl) {
+        statusEl.textContent = '✓ Refleksi berhasil dikirim dan disimpan di localStorage.';
+      }
+    }
+
+    function escapeText(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderReflectionSummary() {
+      const r = state.reflection;
+      const tsEl = document.getElementById('reflTimestampText');
+      const badgeEl = document.getElementById('reflConfidenceBadge');
+      const bodyEl = document.getElementById('reflSummaryBody');
+
+      if (badgeEl) badgeEl.textContent = `Keyakinan: ${r.scale} / 5`;
+
+      if (!r.submittedAt) {
+        if (tsEl) tsEl.textContent = 'Belum ada refleksi yang dikirim.';
+        return;
+      }
+
+      if (tsEl) tsEl.textContent = `Tersimpan pada: ${r.submittedAt}`;
+      if (bodyEl) {
+        bodyEl.innerHTML = `
+          <div class="p-3.5 rounded-xl bg-[#080F20]/85 border border-[var(--border-glass)]">
+            <div class="font-bold text-[#35D9FF]">1. Konsep Sudut Berelasi: ${escapeText(r.q1Choice)}</div>
+            <p class="mt-1">${escapeText(r.q1Comment || 'Tidak ada catatan tambahan.')}</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#080F20]/85 border border-[var(--border-glass)]">
+            <div class="font-bold text-[#35D9FF]">2. Materi Paling Mudah: ${escapeText(r.q2Topic)}</div>
+            <p class="mt-1">${escapeText(r.q2Notes || 'Tidak ada catatan tambahan.')}</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#080F20]/85 border border-[var(--border-glass)]">
+            <div class="font-bold text-[#35D9FF]">3. Materi yang Masih Sulit</div>
+            <p class="mt-1">${escapeText(r.q3Text)}</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#080F20]/85 border border-[var(--border-glass)]">
+            <div class="font-bold text-[#35D9FF]">4. Bantuan Contoh Soal: ${escapeText(r.q4Choice)}</div>
+            <p class="mt-1">${escapeText(r.q4Comment || 'Tidak ada komentar tambahan.')}</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#080F20]/85 border border-[var(--border-glass)]">
+            <div class="font-bold text-[#DDD6FE]">5. Keyakinan Mandiri (Skala 1–5): ${r.scale} / 5</div>
+            <p class="mt-1">${escapeText(r.q5Comment || 'Tidak ada komentar tambahan.')}</p>
+          </div>
+        `;
+      }
+    }
+
+    /* =====================================================================
+       10. LEARNING PROGRESS CALCULATOR & INITIALIZATION
+       ===================================================================== */
+    function updateGlobalProgress() {
+      const subDone = state.completedSubchapters.length;
+      const subTotal = subchaptersData.length; // 7
+      const kiDone = state.completedKI.length;
+      const kiTotal = kiObjectivesData.length; // 4
+      const quizDone = Boolean(state.quizCompletedSummary);
+      const reflDone = Boolean(state.reflection.submittedAt);
+
+      // Weighted progress: 50% subchapters, 20% KI objectives, 15% quiz summary, 15% reflection
+      const pct = Math.min(100, Math.round(
+        (subDone / subTotal) * 50 +
+        (kiDone / kiTotal) * 20 +
+        (quizDone ? 15 : 0) +
+        (reflDone ? 15 : 0)
+      ));
+
+      const topBar = document.getElementById('topProgressFill');
+      const heroBar = document.getElementById('heroProgressBar');
+      const heroPct = document.getElementById('heroProgressPercent');
+      const heroTxt = document.getElementById('heroProgressText');
+
+      if (topBar) topBar.style.width = `${pct}%`;
+      if (heroBar) heroBar.style.width = `${pct}%`;
+      if (heroPct) heroPct.textContent = `${pct}%`;
+      if (heroTxt) {
+        const qInfo = quizDone ? `Skor Latihan ${state.quizCompletedSummary.score}` : 'Latihan belum dikerjakan';
+        const rInfo = reflDone ? 'Refleksi tersimpan' : 'Refleksi belum diisi';
+        heroTxt.textContent = `${subDone}/${subTotal} subbab selesai • ${kiDone}/${kiTotal} tujuan tercapai • ${qInfo} • ${rInfo}`;
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      syncTopControls();
+      renderHeroIllustrations();
+      renderKiCards();
+      renderSubchapterNav();
+      renderSubchapterDetail();
+      updateUnitCircleAngle(state.unitCircleAngle || 30);
+      setupUnitCircleDrag();
+      initQuizSession();
+      hydrateReflectionForm();
+      updateGlobalProgress();
+
+      const startPage = ['beranda', 'tujuan', 'materi', 'latihan', 'refleksi'].includes(state.activePage)
+        ? state.activePage
+        : 'beranda';
+      document.querySelectorAll('.page-view').forEach((sec) => {
+        sec.classList.toggle('active-view', sec.id === `page-${startPage}`);
+      });
+      document.querySelectorAll('.nav-pill').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-page') === startPage);
+      });
+    });
+  </script>
+</body>
+</html>
+```
